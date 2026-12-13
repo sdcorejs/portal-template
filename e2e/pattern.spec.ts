@@ -850,13 +850,13 @@ test('Operations: period, status and accent-insensitive search compose before pa
 test('Operations: order reference follows a completed delivery into its timeline and printable slip', async ({ page }) => {
   await open(page, 'operations', 'overview');
   const demo = page.locator('app-pattern-operations');
-  await demo
-    .locator('.legend')
-    .getByRole('button', { name: /Đã giao/ })
-    .click();
-  const order = demo.locator('tbody a').nth(1);
+  const delivered = demo.locator('.legend').getByRole('button', { name: /Đã giao/ });
+  await delivered.click();
+  await expect(delivered).toHaveAttribute('aria-pressed', 'true');
+  await expect(demo.locator('tbody tr').filter({ hasNotText: 'Đã giao' })).toHaveCount(0);
+  const order = demo.locator('tbody tr').filter({ hasText: 'Đã giao' }).nth(1).getByRole('link');
   const code = await order.innerText();
-  await order.click();
+  await demo.getByRole('link', { name: code, exact: true }).click();
   await expect(demo.locator('h3').filter({ hasText: code })).toBeVisible();
   await expect(demo.locator('sd-timeline')).toContainText('Giao hàng thành công');
   await demo.getByRole('link', { name: /Xem phiếu giao hàng/ }).click();

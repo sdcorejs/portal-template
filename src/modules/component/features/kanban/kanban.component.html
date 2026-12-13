@@ -54,25 +54,32 @@
         }}
       </p>
     </aside>
-    <section class="lab-card">
+    <section class="lab-card" [attr.aria-busy]="loading()">
       <h2>{{ t('Hàng đợi Harbor', 'Harbor queue') }}</h2>
-      <sd-kanban
-        autoId="successor-kanban"
-        [columns]="columns()"
-        [option]="option()"
-        [(model)]="items"
-        [(keyword)]="keyword"
-        [(collapsedColumns)]="collapsed"
-        [readonly]="locked()"
-        [loading]="loading()"
-        [error]="loadError()"
-        [ariaLabel]="t('Bảng công việc Harbor', 'Harbor work board')"
-        (sdRetry)="reload()"
-        ><ng-template [sdKanbanCardTemplate]="option()" let-item
-          ><strong>{{ item.id }} · {{ t(item.titleVi, item.titleEn) }}</strong>
-          <p>{{ item.owner }} · {{ item.priority }}</p></ng-template
-        ></sd-kanban
-      >
+      @if (loading()) {
+        <p role="status">{{ t('Đang tải…', 'Loading…') }}</p>
+      } @else if (loadError(); as error) {
+        <p role="alert">{{ error }}</p>
+        <sd-button [title]="t('Thử lại', 'Retry')" (click)="reload()" />
+      } @else {
+        <sd-kanban
+          autoId="successor-kanban"
+          [columns]="columns()"
+          [option]="option"
+          searchable
+          collapsible
+          [items]="cards()"
+          (sdMove)="applyMove($event)"
+          [(keyword)]="keyword"
+          [(collapsedColumns)]="collapsed"
+          [readonly]="locked()"
+          [ariaLabel]="t('Bảng công việc Harbor', 'Harbor work board')"
+          ><ng-template [sdKanbanCardTemplate]="option" let-item
+            ><strong>{{ item.id }} · {{ item.title }}</strong>
+            <p>{{ item.data?.owner }} · {{ item.data?.priority }}</p></ng-template
+          ></sd-kanban
+        >
+      }
     </section>
   </div>
 </app-demo-lab-frame>

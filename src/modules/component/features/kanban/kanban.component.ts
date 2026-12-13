@@ -4,7 +4,7 @@ import {
   SdKanban,
   SdKanbanCardTemplateDirective,
   type SdKanbanColumn,
-  type SdKanbanId,
+  type SdKanbanCard,
   type SdKanbanMoveRequest,
   type SdKanbanOption,
 } from '@sdcorejs/angular/components/kanban';
@@ -59,7 +59,7 @@ export class KanbanDemoComponent {
   readonly board = viewChild<SdKanban<WorkItem>>(SdKanban);
   readonly items = signal<readonly WorkItem[]>(seed());
   readonly keyword = signal('');
-  readonly collapsed = signal<readonly SdKanbanId[]>([]);
+  readonly collapsed = signal<readonly string[]>([]);
   readonly locked = signal(false);
   readonly loading = signal(false);
   readonly loadError = signal<string | null>(null);
@@ -72,19 +72,24 @@ export class KanbanDemoComponent {
     { id: 'done', label: this.t('Hoàn tất', 'Done'), color: 'success' },
   ]);
   readonly reviewCount = computed(() => this.items().filter(x => x.column === 'review').length);
-  readonly option = computed<SdKanbanOption<WorkItem>>(() => {
-    this.i18n.language();
-    return {
-      getId: item => item.id,
-      getColumnId: item => item.column,
-      getTitle: item => this.t(item.titleVi, item.titleEn),
-      withColumn: (item, columnId) => ({ ...item, column: String(columnId) }),
-      getSearchText: item => `${item.id} ${item.titleVi} ${item.titleEn} ${item.owner}`,
-      move: request => this.confirmMove(request),
-      searchable: true,
-      collapsible: true,
-    };
-  });
+  readonly cards = computed<SdKanbanCard<WorkItem>[]>(() =>
+    this.items().map(item => ({
+      id: item.id,
+      columnId: item.column,
+      title: this.t(item.titleVi, item.titleEn),
+      searchText: `${item.id} ${item.titleVi} ${item.titleEn} ${item.owner}`,
+      data: item,
+    }))
+  );
+  readonly option: SdKanbanOption<WorkItem> = { move: { reorder: true, onMove: request => this.confirmMove(request) } };
+
+  applyMove({ card, to }: SdKanbanMoveRequest<WorkItem>): void {
+    if (!card.data) return;
+    const rest = this.items().filter(item => item.id !== card.id);
+    const index = rest.findIndex(item => item.id === to.beforeId);
+    rest.splice(index < 0 ? rest.length : index, 0, { ...card.data, column: to.columnId });
+    this.items.set(rest);
+  }
   constructor() {
     inject(DestroyRef).onDestroy(() => this.epoch++);
   }
@@ -104,7 +109,7 @@ export class KanbanDemoComponent {
     return true;
   }
   move(): void {
-    void this.board()?.move('OPS-101', 'review', 0, 'api');
+    void this.board()?.move('OPS-101', { columnId: 'review', beforeId: 'OPS-103' });
   }
   reset(): void {
     this.epoch++;

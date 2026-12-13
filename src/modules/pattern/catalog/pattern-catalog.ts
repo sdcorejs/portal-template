@@ -6,6 +6,7 @@ export const PAGE_HEADER_VARIANTS = [
   ['grouped', 'Tác vụ có gom nhóm'],
 ];
 export const PATTERN_PATHS: Record<string, string> = {
+  operations: 'operations',
   'tab-group': 'tab-group',
   stepper: 'stepper',
   header: 'header',
@@ -22,6 +23,36 @@ export interface PatternGroup {
   variants: readonly (readonly [string, string, string, string])[];
 }
 export const PATTERN_GROUPS: Record<string, PatternGroup> = {
+  operations: {
+    name: 'Vận hành đơn hàng',
+    description: 'Từ báo cáo bán hàng đến giao nhận và in phiếu.',
+    variants: [
+      [
+        'overview',
+        'Tổng quan đơn hàng',
+        'Theo dõi giá trị đơn và tiến độ giao nhận theo ngày.',
+        'Chọn kỳ 7 hoặc 14 ngày. Chạm vào trạng thái bên cạnh biểu đồ tròn để lọc danh sách. Số liệu biểu đồ luôn tính trên toàn kỳ. Chọn mã đơn để xem hành trình.',
+      ],
+      [
+        'calendar',
+        'Lịch giao hàng',
+        'Đối chiếu các chuyến giao trong cùng khung giờ.',
+        'Đổi chế độ xem trên SdCalendar. Chọn một lịch hẹn, kiểm tra thông tin phía trên lịch rồi mở hành trình tương ứng.',
+      ],
+      [
+        'tracking',
+        'Hành trình đơn hàng',
+        'Xem tiến độ một đơn và các mốc đã xảy ra.',
+        'Chọn đơn trong cột thông tin. SdTimeline nhóm sự kiện theo ngày, mới nhất trước. Mở phiếu để in đúng đơn đã chọn.',
+      ],
+      [
+        'print',
+        'Phiếu giao hàng',
+        'Kiểm tra thông tin giao nhận trước khi in.',
+        'Chọn đơn, đổi khổ A5 hoặc A4 và xem mã Code 128. SdPrintSheet chỉ in phần phiếu, không kèm menu của portal.',
+      ],
+    ],
+  },
   'tab-group': {
     name: 'Tab Group',
     description: 'Chọn cách chia nội dung theo số nhóm, loại dữ liệu và công việc.',

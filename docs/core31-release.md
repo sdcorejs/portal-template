@@ -1,6 +1,6 @@
 # Core UI playground release
 
-Public dependency: `@sdcorejs/angular@22.3.4`, producer source `db7f86079ec737f8f48f54daf9779fdc231a861a` / tag `v3.4`. Registry bytes, SRI, seven fonts, clean-installed files and npm provenance are recorded in the [release artifact](core31-release-artifact.json). See [the current upgrade and fixes](core34-upgrade.md).
+Public dependency: `@sdcorejs/angular@22.3.14`, producer source `65f209f63a27a33bddc7b4bb9d16f71c8eee9bd0` / tag `v3.14`. Registry bytes, SRI, seven fonts, clean-installed files and npm provenance are recorded in the [release artifact](core31-release-artifact.json). See [the new operations patterns](pattern.md). This version uses Timeline for the workspace, the new Kanban card and move API and AutoId Inspector bundles for JSON export.
 
 [The previous 22.3.1 validation](core31-release-validation.json) records 57 unit cases, four generator cases, 231 Portal browser cases, 62 stories and three Pages viewport journeys on that older runtime. Those results are historical and do not establish acceptance for a later Core pin. PR/current-SHA CI and online deployed-SHA acceptance remain separate release steps.
 

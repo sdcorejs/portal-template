@@ -1,6 +1,21 @@
 # Pattern — Tiêu chuẩn giao diện có code chạy
 
-Mở **Pattern** trên sidebar, ngay trước **Pages**. Các nhóm gồm Header/Footer, Table, Score card, Button & câu chữ, Form trên page, Side Drawer; nhóm **Ghép thành page** có listing/card grid/queue/overview.
+Mở **Pattern** trên sidebar, ngay trước **Page**. Các nhóm gồm Header/Footer, Table, Score card, Button & câu chữ, Form trên page, Side Drawer; nhóm **Ghép thành page** truy cập qua URL có listing/card grid/queue/overview.
+
+## Vận hành đơn hàng
+
+`/pattern` mở tổng quan. Chọn **Pattern → Vận hành đơn hàng** để chuyển giữa các ví dụ. Dữ liệu giả lập được tạo theo ngày trên thiết bị. Mã đơn dùng chung giữa bốn màn.
+
+| Mẫu | Đường dẫn | Thao tác |
+| --- | --- | --- |
+| Tổng quan đơn hàng | `/pattern/operations/overview` | Chọn kỳ 7 hoặc 14 ngày. Dùng Tab hoặc rê chuột qua các cột để so sánh hai kỳ. Chọn trạng thái cạnh biểu đồ tròn và nhập tên không dấu để lọc trước khi phân trang. |
+| Lịch giao hàng | `/pattern/operations/calendar` | Đổi chế độ xem của `SdCalendar`, chọn một chuyến giao rồi mở hành trình. |
+| Hành trình đơn hàng | `/pattern/operations/tracking` | Đổi mã đơn, kiểm tra các mốc đã xảy ra trong `SdTimeline` rồi mở phiếu giao hàng. |
+| Phiếu giao hàng | `/pattern/operations/print` | Xem mã Code 128 từ `SdBarcode`. Chọn A4 hoặc A5 trong `SdPrintSheet` để in riêng phần phiếu. |
+
+Màn hành trình và phiếu nhận mã qua tham số `order`. Mở trực tiếp không có mã sẽ hiển thị đơn mới nhất. Dữ liệu và cách tính ở `src/modules/pattern/features/operations/`. Chỉ số giá trị tính theo ngày tạo đơn, lịch tính theo ngày giao. Bộ lọc danh sách không thay đổi chỉ số toàn kỳ.
+
+## Các nhóm mẫu khác
 
 **Header/Footer** có ba submenu: **Page Header**, **Side Drawer Header**, **Section Header**. Năm biến thể Page Header (Cơ bản, Nâng cao, Tác vụ, Tác vụ nhỏ gọn, Tác vụ có gom nhóm), mỗi biến thể gồm danh sách và chi tiết, chọn bên trong page, không đưa thêm vào sidebar. **Table** có bảy submenu cho từng mẫu: tra cứu cơ bản, quick search, external filter, chọn tập, phân cấp, dữ liệu liên quan và trạng thái dữ liệu. Các nhóm còn lại giữ bộ chọn biến thể trong page.
 
@@ -21,13 +36,11 @@ Lỗi tác vụ trên form (validation khi lưu hoặc lưu thất bại) dùng 
 ## Chạy trên máy khác
 
 ```sh
-git checkout feat/portal-core-22-reference-pages
-git pull --ff-only
 npm ci
 npm start
 ```
 
-Dùng Node theo `engines` trong package.json: `^22.22.3 || ^24.15.0 || ^26.0.0`. App chạy tại `http://localhost:2208/patterns`. Npm prestart/prebuild tự xuất source. Không cần backend, secret hoặc account thật cho các mẫu.
+Dùng Node theo `engines` trong package.json: `^22.22.3 || ^24.15.0 || ^26.0.0`. App chạy tại `http://localhost:2208/pattern`. Npm prestart/prebuild tự xuất source. Không cần backend, secret hoặc account thật cho các mẫu.
 
 ## Các route
 

@@ -817,3 +817,68 @@ test('form lines compute totals and route guard protects drafts', async ({ page 
   await page.locator('.variants a').filter({ hasText: 'Một cột ngắn' }).click();
   await expect(page).toHaveURL(/\/form\/simple$/);
 });
+
+test('Operations: period, status and accent-insensitive search compose before pagination', async ({ page }) => {
+  await open(page, 'operations', 'overview');
+  const demo = page.locator('app-pattern-operations');
+  const codes = demo.locator('tbody a');
+  const first = await codes.first().innerText();
+  await demo.getByRole('button', { name: 'Sau', exact: true }).click();
+  await expect(codes.first()).not.toHaveText(first);
+  await demo.locator('sd-segmented').getByText('14 ngày').click();
+  await expect(demo.locator('.pair')).toHaveCount(14);
+  await expect(codes.first()).toHaveText(first);
+  await demo
+    .locator('.legend')
+    .getByRole('button', { name: /Đã giao/ })
+    .click();
+  const search = demo.getByRole('textbox', { name: 'Tìm mã đơn, khách hàng' });
+  await search.fill('dai viet');
+  await expect(codes.first()).toBeVisible();
+  await expect(demo.locator('tbody tr').filter({ hasNotText: 'Đại Việt' })).toHaveCount(0);
+  await expect(demo.locator('tbody tr').filter({ hasNotText: 'Đã giao' })).toHaveCount(0);
+  await search.fill('không tìm thấy');
+  await expect(demo.locator('sd-data-state')).toContainText('Không có đơn hàng phù hợp');
+  await demo.getByRole('button', { name: 'Xóa bộ lọc' }).click();
+  await expect(codes.first()).toHaveText(first);
+  await page.getByRole('tab', { name: /Mã nguồn/ }).click();
+  await expect(page.locator('summary').filter({ hasText: 'operations.component.html' })).toBeVisible();
+  await page.getByRole('tab', { name: /Xem trước/ }).click();
+  await expect(demo.locator('.pair')).toHaveCount(14);
+});
+
+test('Operations: order reference follows a completed delivery into its timeline and printable slip', async ({ page }) => {
+  await open(page, 'operations', 'overview');
+  const demo = page.locator('app-pattern-operations');
+  await demo
+    .locator('.legend')
+    .getByRole('button', { name: /Đã giao/ })
+    .click();
+  const order = demo.locator('tbody a').nth(1);
+  const code = await order.innerText();
+  await order.click();
+  await expect(demo.locator('h3').filter({ hasText: code })).toBeVisible();
+  await expect(demo.locator('sd-timeline')).toContainText('Giao hàng thành công');
+  await demo.getByRole('link', { name: /Xem phiếu giao hàng/ }).click();
+  await expect(demo.locator('sd-print-sheet .slip').first()).toContainText(code);
+  await expect(demo.locator('sd-barcode svg').first()).toBeVisible();
+  await demo.getByRole('link', { name: /Xem hành trình/ }).click();
+  await expect(demo.locator('h3').filter({ hasText: code })).toBeVisible();
+});
+
+test('Operations: calendar opens the selected delivery and leaves its summary unobstructed', async ({ page }) => {
+  await open(page, 'operations', 'calendar');
+  const demo = page.locator('app-pattern-operations');
+  const event = demo
+    .locator('sd-calendar')
+    .getByRole('button', { name: /DH-\d+/ })
+    .first();
+  await expect(event).toBeVisible();
+  const code = (await event.innerText()).match(/DH-\d+/)![0];
+  await event.click();
+  const summary = demo.locator('.shipment');
+  await expect(summary).toContainText(code);
+  expect((await summary.boundingBox())!.y).toBeLessThan((await demo.locator('sd-calendar').boundingBox())!.y);
+  await demo.getByRole('link', { name: /Xem hành trình/ }).click();
+  await expect(demo.locator('h3').filter({ hasText: code })).toBeVisible();
+});

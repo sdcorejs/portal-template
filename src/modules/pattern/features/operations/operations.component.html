@@ -1,0 +1,222 @@
+@if (variant() === 'overview') {
+  <div class="line">
+    <span class="period"
+      ><sd-icon name="calendar_today" size="sm" />{{ dateLabel(current()[0][0].created) }} – {{ dateLabel(rows()[0].created) }} · So với
+      {{ period() }} ngày trước</span
+    >
+    <sd-segmented
+      ariaLabel="Kỳ báo cáo"
+      size="sm"
+      [items]="periods"
+      [model]="period()"
+      (modelChange)="period.set($event === 14 ? 14 : 7)" />
+  </div>
+  <div class="metrics">
+    @for (metric of metrics(); track metric.label) {
+      <section class="panel metric" [style.--tone]="metric.color">
+        <div>
+          <span class="tile"><sd-icon [name]="metric.icon" size="sm" /></span>{{ metric.label }}
+        </div>
+        <strong>{{ metric.value }}</strong>
+        <div class="line">
+          <span class="delta" [class.loss]="!metric.up"
+            ><sd-icon [name]="metric.up ? 'north_east' : 'south_east'" size="sm" />{{ metric.delta }}</span
+          >
+          <svg viewBox="0 0 90 34" aria-hidden="true">
+            <polyline [attr.points]="metric.line" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" />
+          </svg>
+        </div>
+      </section>
+    }
+  </div>
+  <div class="charts">
+    <section class="panel">
+      <div class="line">
+        <h3>Giá trị đơn theo ngày</h3>
+        <div class="keys">
+          <span><i></i>Kỳ này</span><span><i></i>Kỳ trước</span>
+        </div>
+      </div>
+      <div class="plot">
+        @for (tick of chart().ticks; track tick) {
+          <div class="tick">{{ tick.toLocaleString('vi-VN') }} tr</div>
+        }
+        <div class="bars">
+          @for (day of chart().days; track day.label; let i = $index) {
+            <div class="pair" role="img" tabindex="0" [attr.aria-label]="day.bars[1].text + ', kỳ trước ' + day.bars[0].text">
+              @for (bar of day.bars; track bar.text) {
+                <span [style.height.%]="bar.height"></span>
+              }
+              <small [class.sparse]="period() === 14 && i % 2 === 1" [class.narrow]="period() === 14 && i % 4 !== 0">{{ day.label }}</small>
+              <div class="tip" [class.end]="i >= period() / 2">
+                <b>{{ day.bars[1].text }}</b
+                ><br />{{ day.bars[0].text }}
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    </section>
+    <section class="panel">
+      <h3>Trạng thái giao hàng</h3>
+      <div class="split">
+        <div class="ring">
+          <svg viewBox="0 0 120 120" aria-hidden="true">
+            @for (item of distribution(); track item.id) {
+              <circle
+                cx="60"
+                cy="60"
+                r="50"
+                pathLength="100"
+                fill="none"
+                [attr.stroke]="item.ink"
+                stroke-width="16"
+                [attr.stroke-dasharray]="item.percent - 0.7 + ' 100'"
+                [attr.stroke-dashoffset]="-item.start" />
+            }
+          </svg>
+          <strong>{{ rows().length }}</strong
+          >đơn hàng
+        </div>
+        <div class="legend">
+          @for (item of distribution(); track item.id) {
+            <button type="button" [attr.aria-pressed]="status() === item.id" (click)="status.set(status() === item.id ? null : item.id)">
+              <i [style.background]="item.ink"></i>{{ item.label }} <b>{{ item.count }}</b>
+            </button>
+          }
+        </div>
+      </div>
+    </section>
+  </div>
+  <section class="panel list">
+    <div class="line">
+      <h3>
+        Đơn hàng gần đây <span class="count">{{ results().length }}</span>
+      </h3>
+      <sd-input placeholder="Tìm mã đơn, khách hàng" [(model)]="search" size="sm" hideInlineError clearable />
+    </div>
+    @if (status() || search()) {
+      <sd-button type="text" size="sm" prefixIcon="close" color="primary" title="Xóa bộ lọc" (click)="resetFilters()" />
+    }
+    @if (results().length) {
+      <table>
+        <thead>
+          <tr>
+            <th>Mã đơn</th>
+            <th>Khách hàng</th>
+            <th>Ngày tạo</th>
+            <th>Nơi giao</th>
+            <th>Giá trị</th>
+            <th>Trạng thái</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (order of visible(); track order.id) {
+            <tr>
+              <td>
+                <a routerLink="/pattern/operations/tracking" [queryParams]="{ order: order.code }">{{ order.code }}</a>
+              </td>
+              <td>{{ order.name }}</td>
+              <td>{{ order.created.toLocaleDateString('vi-VN') }}</td>
+              <td>{{ order.city }}</td>
+              <td>{{ money(order.amount) }}</td>
+              <td><sd-badge type="round" size="sm" [color]="stage(order).color" [title]="stage(order).label" /></td>
+            </tr>
+          }
+        </tbody>
+      </table>
+      <div class="line pager">
+        <sd-button type="outline" size="sm" title="Trước" [disabled]="!page()" (click)="page.set(page() - 1)" />
+        <span role="status">{{ page() * pageSize + 1 }} – {{ page() * pageSize + visible().length }} / {{ results().length }}</span>
+        <sd-button
+          type="outline"
+          size="sm"
+          title="Sau"
+          [disabled]="(page() + 1) * pageSize >= results().length"
+          (click)="page.set(page() + 1)" />
+      </div>
+    } @else {
+      <sd-data-state state="empty" title="Không có đơn hàng phù hợp" />
+    }
+  </section>
+} @else if (variant() === 'calendar') {
+  <div class="line shipment" aria-live="polite">
+    @if (appointment(); as delivery) {
+      <b>{{ delivery.code }} · {{ delivery.name }} · {{ delivery.scheduled.toLocaleString('vi-VN') }}</b>
+      <a routerLink="/pattern/operations/tracking" [queryParams]="{ order: delivery.code }"
+        >Xem hành trình <sd-icon name="arrow_forward" size="sm"
+      /></a>
+    } @else {
+      <span>Chọn chuyến giao để xem hành trình đơn hàng.</span>
+    }
+  </div>
+  <section class="panel calendar">
+    <sd-calendar
+      [option]="calendar"
+      [view]="initialView"
+      [views]="['month', 'week', 'day', 'agenda']"
+      [dimPast]="false"
+      ariaLabel="Lịch giao hàng"
+      [(selectedId)]="appointmentId" />
+  </section>
+} @else {
+  @let order = selected();
+  <div class="detail">
+    <aside class="panel">
+      <sd-select
+        label="Đơn hàng"
+        [(model)]="selection"
+        [items]="options"
+        valueField="id"
+        displayField="name"
+        required
+        [clearable]="false"
+        hideInlineError />
+      <div class="line">
+        <h3>{{ order.name }}</h3>
+        <sd-badge type="round" [color]="stage(order).color" [title]="stage(order).label" />
+      </div>
+      <dl>
+        <dt>Nơi giao</dt>
+        <dd>{{ order.city }}</dd>
+        <dt>Phụ trách</dt>
+        <dd>{{ order.owner }}</dd>
+        <dt>Ngày giao {{ order.status === 'done' ? '' : 'dự kiến' }}</dt>
+        <dd>{{ order.scheduled.toLocaleDateString('vi-VN') }}</dd>
+        <dt>Giá trị</dt>
+        <dd>{{ money(order.amount) }}</dd>
+      </dl>
+      @if (variant() === 'tracking') {
+        <a routerLink="/pattern/operations/print" [queryParams]="{ order: order.code }"
+          ><sd-icon name="print" size="sm" />Xem phiếu giao hàng</a
+        >
+      } @else {
+        <a routerLink="/pattern/operations/tracking" [queryParams]="{ order: order.code }"
+          ><sd-icon name="route" size="sm" />Xem hành trình</a
+        >
+      }
+    </aside>
+    @if (variant() === 'tracking') {
+      <section class="panel">
+        <h3>Hành trình {{ order.code }}</h3>
+        <sd-timeline [items]="timeline()" groupBy="day" ariaLabel="Hành trình giao hàng" />
+      </section>
+    } @else {
+      <sd-print-sheet paper="A5" [papers]="['A5', 'A4']" preview="fit">
+        <article class="slip">
+          <div class="line"><b>KHO TRUNG TÂM</b><sd-barcode [value]="order.code" format="code_128" [height]="42" /></div>
+          <h2>Phiếu giao hàng</h2>
+          <p>Ngày lập {{ order.created.toLocaleDateString('vi-VN') }} · Mã đơn {{ order.code }}</p>
+          <p>
+            Khách hàng <b>{{ order.name }}</b> · {{ order.city }}
+          </p>
+          <div class="line products">
+            <span>{{ order.quantity }} × {{ order.product }}</span
+            ><b>{{ money(order.amount) }}</b>
+          </div>
+          <div class="line"><strong>Người giao hàng</strong><strong>Người nhận hàng</strong></div>
+        </article>
+      </sd-print-sheet>
+    }
+  </div>
+}

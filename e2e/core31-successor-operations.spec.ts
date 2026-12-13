@@ -191,16 +191,16 @@ test('successor reset regression restores tree filter and org expansion and canc
   await expect(page.getByTestId('org-detail-ops')).toBeVisible();
   await boot(page, 'kanban', 'kanban-demo');
   await page.getByTestId('kanban-load-error').getByRole('button').click();
-  await expect(page.locator('sd-kanban section').first()).toHaveAttribute('aria-busy', 'true');
+  await expect(page.getByTestId('kanban-demo').locator('section.lab-card')).toHaveAttribute('aria-busy', 'true');
   await page.getByTestId('kanban-empty').getByRole('button').click();
-  await expect(page.locator('sd-kanban section').first()).toHaveAttribute('aria-busy', 'false');
+  await expect(page.getByTestId('kanban-demo').locator('section.lab-card')).toHaveAttribute('aria-busy', 'false');
   await page.waitForTimeout(750);
-  await expect(page.locator('sd-kanban section').first()).toHaveAttribute('aria-busy', 'false');
+  await expect(page.getByTestId('kanban-demo').locator('section.lab-card')).toHaveAttribute('aria-busy', 'false');
 });
 
 test('successor kanban native keyboard move preserves focus and reset clears search', async ({ page }) => {
   await boot(page, 'kanban', 'kanban-demo');
-  const handle = page.locator('[data-kanban-handle="string-OPS-101"]');
+  const handle = page.locator('[data-kanban-card-main="OPS-101"]');
   await handle.focus();
   await page.keyboard.press('Alt+ArrowRight');
   await expect(page.getByTestId('kanban-summary')).toHaveAttribute('data-review-count', '2');

@@ -45,7 +45,7 @@ describe('Workspace demo contracts', () => {
     expect(saved.code).toBe('REQ-0025');
     expect(saved.status).toBe('pending');
     expect(store.requests()[0].id).toBe(saved.id);
-    expect(store.history()[0].title).toContain(saved.code);
+    expect(store.history()[0].content.data).toEqual(jasmine.objectContaining({ title: jasmine.stringContaining(saved.code) }));
   });
 
   it('approves only pending records and records a real before/after diff', () => {

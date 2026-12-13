@@ -2,11 +2,15 @@
 
 Portal Angular 22 với dữ liệu hư cấu, demo tương tác và state có thể khôi phục. Xem [hướng dẫn release và các luồng demo](docs/core31-release.md), [ma trận source coverage](docs/core-demo-coverage.md).
 
-**Public package:** `@sdcorejs/angular@22.3.4` được pin cùng lockfile; tarball/SRI, npm provenance của source tag `v3.4` và toàn bộ file cài đặt đã được đối chiếu trong [release artifact](docs/core31-release-artifact.json). Xem [nâng Core, sửa ảnh và badge](docs/core34-upgrade.md). [Bằng chứng 22.3.1 trước đây](docs/core31-release-validation.json) là lịch sử; CI của commit mới và trạng thái deploy được kiểm tra riêng.
+**Public package:** `@sdcorejs/angular@22.3.14` được pin cùng lockfile; tarball/SRI, npm provenance của source tag `v3.14` và toàn bộ file cài đặt đã được đối chiếu trong [release artifact](docs/core31-release-artifact.json). Xem [nâng Core, sửa ảnh và badge](docs/core34-upgrade.md). [Bằng chứng 22.3.1 trước đây](docs/core31-release-validation.json) là lịch sử; CI của commit mới và trạng thái deploy được kiểm tra riêng.
+
+## Pattern · Vận hành đơn hàng
+
+Sau khi chạy `npm ci` và `npm start`, mở [Pattern](http://localhost:2208/pattern) để thử bốn màn liên kết. Chọn kỳ báo cáo, lọc theo trạng thái, mở một mã đơn rồi xem hành trình và phiếu in. [Hướng dẫn từng mẫu](docs/pattern.md) có đường dẫn trực tiếp và cách kiểm tra.
 
 ## Workspace hồ sơ — playground Core UI 22.3
 
-Mở **Utility → Workspace hồ sơ** hoặc `/utility/workspace`. Năm màn liên kết: Hàng chờ, Kho tài liệu, Thiết kế biểu mẫu, Gửi đề nghị, Hoạt động. Đổi schema trong Form Builder rồi **Áp dụng biểu mẫu** để Form Render dùng đúng bản đó; upload file, gửi/duyệt hồ sơ và xem History/Audit Diff, xuất JSON có tiến độ/hủy/thử lại. Dữ liệu giả lập và file nằm trong bộ nhớ trình duyệt; **Reset workspace** khôi phục mẫu.
+Mở **Utility → Workspace hồ sơ** hoặc `/utility/workspace`. Năm màn liên kết: Hàng chờ, Kho tài liệu, Thiết kế biểu mẫu, Gửi đề nghị, Hoạt động. Đổi schema trong Form Builder rồi **Áp dụng biểu mẫu** để Form Render dùng đúng bản đó; upload file, gửi/duyệt hồ sơ và xem Timeline/Audit Diff, xuất JSON có tiến độ/hủy/thử lại. Dữ liệu giả lập và file nằm trong bộ nhớ trình duyệt; **Reset workspace** khôi phục mẫu.
 
 Chạy `npm run test:e2e:workspace` để kiểm tra Chrome desktop/mobile riêng ở port 2218, một worker. Xem [hướng dẫn, coverage và kiểm chứng](docs/core-ui-playground.md), [inventory công khai 22.3](docs/core-ui-22.3-inventory.json) và ảnh tại `docs/screenshots/`.
 
@@ -43,7 +47,7 @@ Phạm vi kế hoạch và nguồn: [instructions-plan.md](docs/instructions-pla
 
 ## Chạy dự án
 
-Dùng Node **24.15+** (đã kiểm tra với 24.19.0), hoặc Node 22.22.3+. Node 22.14 và Node 18 không phù hợp Angular 22. Các phiên bản chính được pin trong package.json và package-lock.json: Core 22.3.4, Angular 22.1.6, CLI 22.1.7, TypeScript 6.0.3, Storybook 10.6.0.
+Dùng Node **24.15+** (đã kiểm tra với 24.19.0), hoặc Node 22.22.3+. Node 22.14 và Node 18 không phù hợp Angular 22. Các phiên bản chính được pin trong package.json và package-lock.json: Core 22.3.14, Angular 22.1.6, CLI 22.1.7, TypeScript 6.0.3, Storybook 10.6.0.
 
 ```sh
 npm ci
@@ -95,7 +99,7 @@ Thân sd-section dùng p-20. Create/update giữ inline error của Core và dù
 
 ## Bố cục list và bộ lọc Core
 
-List dùng trọn chiều cao vùng làm việc: header chỉ có tiêu đề/hành động, bảng cuộn nội bộ và phân trang ở đáy. Các mẫu tham khảo bố cục XNĐK/HĐMB của sales-platform và dùng API Core 22.3.4 đang cài.
+List dùng trọn chiều cao vùng làm việc: header chỉ có tiêu đề/hành động, bảng cuộn nội bộ và phân trang ở đáy. Các mẫu tham khảo bố cục XNĐK/HĐMB của sales-platform và dùng API Core 22.3.14 đang cài.
 
 | Màn | Bộ lọc | Score card |
 | --- | --- | --- |

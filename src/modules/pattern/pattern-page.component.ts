@@ -10,6 +10,7 @@ import { MAT_TABS_CONFIG } from '@angular/material/tabs';
 import { PATTERN_GROUPS, PATTERN_PATHS, PAGE_HEADER_VARIANTS } from './catalog/pattern-catalog';
 import { PatternDraft } from './data/pattern-draft';
 const LOADERS: Record<string, () => Promise<Type<unknown>>> = {
+  operations: () => import('./features/operations/operations.component').then(m => m.OperationsDemoComponent),
   'tab-group': () => import('./features/tab-group/tab-group.component').then(m => m.TabGroupComponent),
   stepper: () => import('./features/stepper/stepper.component').then(m => m.StepperComponent),
   header: () => import('./features/header/header.component').then(m => m.HeaderComponent),
@@ -41,6 +42,7 @@ export class PatternPageComponent {
   private readonly data = toSignal(this.route.data, { initialValue: this.route.snapshot.data });
   private readonly params = toSignal(this.route.paramMap, { initialValue: this.route.snapshot.paramMap });
   readonly groupId = computed(() => this.data()['group'] as string);
+  readonly hasVariantMenu = computed(() => ['header', 'table', 'operations'].includes(this.groupId()));
   readonly groupPath = computed(() => PATTERN_PATHS[this.groupId()]);
   readonly group = computed(() => PATTERN_GROUPS[this.groupId()]);
   readonly variant = computed(() => this.group().variants.find(v => v[0] === this.params().get('variant')) ?? this.group().variants[0]);

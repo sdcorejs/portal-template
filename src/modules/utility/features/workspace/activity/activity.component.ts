@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, DestroyRef, effect, inject, signal } from '@angular/core';
-import { SdHistoryItem } from '@sdcorejs/angular/components/history';
+import { SdTimeline } from '@sdcorejs/angular/components/timeline';
 import { SdAuditDiff, type SdAuditDiffOptions } from '@sdcorejs/angular/components/audit-diff';
 import { SdJobProgress } from '@sdcorejs/angular/components/job-progress';
 import type { SdTaskState } from '@sdcorejs/angular/services/task';
@@ -13,7 +13,7 @@ import { WorkspaceStore } from '../data/workspace.store';
 @Component({
   selector: 'app-workspace-activity',
   standalone: true,
-  imports: [SdHistoryItem, SdAuditDiff, SdJobProgress, SdSection, SdDataState, SdButton, SdSwitch],
+  imports: [SdTimeline, SdAuditDiff, SdJobProgress, SdSection, SdDataState, SdButton, SdSwitch],
   templateUrl: './activity.component.html',
   styleUrl: './activity.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

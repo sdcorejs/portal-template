@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject, signal, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal, viewChild } from '@angular/core';
 import { SdTabComponent } from '@sdcorejs/angular/components/tab-router';
 import { SdButton } from '@sdcorejs/angular/components/button';
 import { SdAutoidInspector } from '@sdcorejs/angular/components/autoid-inspector';
@@ -20,17 +20,11 @@ export class AutoidInspectorDemoComponent {
   readonly enabled = signal(true);
   readonly scanned = signal(false);
   readonly error = signal(false);
-  readonly nativeEnabled = signal(false);
   readonly fixtureAction = signal<'none' | 'save' | 'archive'>('none');
   readonly audit = computed(() => (this.scanned() ? this.inspector()?.audit() : null));
   readonly elements = computed(() => (this.scanned() ? (this.inspector()?.elements() ?? []) : []));
   readonly metadata = computed(() => JSON.stringify(this.elements(), null, 2));
   readonly highlighted = computed(() => this.inspector()?.highlightOn() ?? false);
-  private nativeTimer?: ReturnType<typeof setTimeout>;
-
-  constructor() {
-    inject(DestroyRef).onDestroy(() => clearTimeout(this.nativeTimer));
-  }
 
   t(vi: string, en: string): string {
     return this.i18n.language() === 'en' ? en : vi;
@@ -46,10 +40,8 @@ export class AutoidInspectorDemoComponent {
   }
 
   reset(): void {
-    clearTimeout(this.nativeTimer);
     this.setMode('clean');
     this.enabled.set(true);
-    this.nativeEnabled.set(false);
   }
 
   scan(): void {
@@ -69,7 +61,6 @@ export class AutoidInspectorDemoComponent {
   toggleEnabled(): void {
     if (this.highlighted()) this.inspector()?.toggleHighlight();
     this.inspector()?.closePanel();
-    this.nativeEnabled.set(false);
     this.enabled.update(value => !value);
   }
 
@@ -80,7 +71,14 @@ export class AutoidInspectorDemoComponent {
   exportJson(): void {
     if (!this.enabled() || !this.scanned() || !this.elements().length) return;
     try {
-      this.inspector()?.exportJson();
+      const inspector = this.inspector();
+      if (!inspector) return;
+      const step = inspector.captureStep();
+      try {
+        inspector.exportBundle('json');
+      } finally {
+        inspector.removeStep(step.id);
+      }
     } catch {
       this.error.set(true);
     }
@@ -88,22 +86,20 @@ export class AutoidInspectorDemoComponent {
 
   openNative(): void {
     if (!this.enabled()) return;
-    this.nativeEnabled.set(true);
-    clearTimeout(this.nativeTimer);
-    // Wait for Angular to pass the supported enabled input before calling openPanel.
-    this.nativeTimer = setTimeout(() => this.inspector()?.openPanel(), 0);
+    this.inspector()?.openPanel();
   }
 
   readonly code = `import { SdAutoidInspector } from '@sdcorejs/angular/components/autoid-inspector';
 
 // <section #fixture> ... local controls with data-autoid ... </section>
 // <sd-autoid-inspector #inspector
-//   [config]="{ root: fixture, extraRequireSelectors: ['input', 'button'] }" />
+//   [config]="{ root: fixture, includeOverlays: false, extraRequireSelectors: ['input', 'button'] }" />
 inspector.refresh();
 const audit = inspector.audit();
 const elements = inspector.elements();
 inspector.toggleHighlight();
-inspector.exportJson();
+inspector.captureStep();
+inspector.exportBundle('json');
 // No generator host: this demo audits and exports local metadata only.`;
 }
 

@@ -344,3 +344,19 @@ a:focus-visible {
     margin-bottom: 10px;
   }
 }
+.operations-page {
+  padding: 0;
+  .surface {
+    border: none;
+    border-radius: 0;
+    background: white;
+  }
+  .preview-title {
+    padding: 16px 22px 4px;
+    border: none;
+  }
+  .preview-stage {
+    padding: clamp(10px, 1.6vw, 24px);
+    background: #f4f7fb;
+  }
+}

@@ -1,28 +1,44 @@
 {
-  "libraryVersion": "22.3.4",
-  "declaredDependencyVersion": "22.3.4",
+  "libraryVersion": "22.3.14",
+  "declaredDependencyVersion": "22.3.14",
   "installedArtifact": {
-    "version": "22.3.4",
-    "integrity": "sha512-r88n9ds+QgmIYKWk7F5N9FQYgV63KoMKnd5o4fNZv574kWonWKq/ZrNZ6fQwtPAJnmqqcsKLXYSPV0K3D0L6HQ==",
-    "sourceCommit": "db7f86079ec737f8f48f54daf9779fdc231a861a",
+    "version": "22.3.14",
+    "integrity": "sha512-39sYXWVnnc42mCSr5GUPhXkwELyz+yDeWYXlm2P1AiouUVwNkmjBHfR/wpQDrk1NJFYoF8U9gVie0RLinurjFQ==",
+    "sourceCommit": "65f209f63a27a33bddc7b4bb9d16f71c8eee9bd0",
     "published": true
   },
   "angularMajor": 22,
   "releasePortalBase": "8e238b1d8fddf7f9ec67586721e770d124e132f8",
   "method": "AST import declarations in src/modules/**/*.component.ts matched to installed secondary exports; source presence is not a demonstrated workflow. Explicit successor registry binds seven routes to actual native component selectors and authored browser journeys; current execution/visual acceptance is reported separately, never inferred from imports. Snippets, stories and test imports are excluded. Helpers are classified separately.",
   "components": {
-    "exportedEntries": 43,
-    "sourcePresent": 38,
+    "exportedEntries": 51,
+    "sourcePresent": 41,
     "registeredInteractiveDemos": 7,
-    "sourceWithoutSuccessorDemoAudit": 31,
+    "sourceWithoutSuccessorDemoAudit": 34,
     "missingUiGroups": [
+      "components/ai-chat",
+      "components/dispatch-board",
       "components/editor",
       "components/editor-engine",
+      "components/map-panel",
       "components/mini-editor",
+      "components/scheduler",
+      "components/view-tabs",
       "components/window"
     ]
   },
   "rows": [
+    {
+      "entry": "components/ai-chat",
+      "kind": "UI group",
+      "interactiveDemo": null,
+      "demoStatus": "gap",
+      "batch": 3,
+      "useCases": "Pending functional demo",
+      "desktop": "Not individually recorded on this public pin",
+      "mobile": "Not individually recorded on this public pin",
+      "sources": []
+    },
     {
       "entry": "components/anchor",
       "kind": "UI group",
@@ -116,9 +132,23 @@
         "src/modules/pattern/components/order-detail.component.ts",
         "src/modules/pattern/features/composition/record-collection.component.ts",
         "src/modules/pattern/features/header/header.component.ts",
+        "src/modules/pattern/features/operations/operations.component.ts",
         "src/modules/pattern/features/score/score.component.ts",
         "src/modules/pattern/features/stepper/stepper.component.ts",
         "src/modules/pattern/features/table/tree-table.component.ts"
+      ]
+    },
+    {
+      "entry": "components/barcode",
+      "kind": "UI group",
+      "interactiveDemo": null,
+      "demoStatus": "source present",
+      "batch": "existing",
+      "useCases": "Order reference in Code 128",
+      "desktop": "Not individually recorded on this public pin",
+      "mobile": "Not individually recorded on this public pin",
+      "sources": [
+        "src/modules/pattern/features/operations/operations.component.ts"
       ]
     },
     {
@@ -192,6 +222,7 @@
         "src/modules/pattern/features/form/form.component.ts",
         "src/modules/pattern/features/form/time-slots.component.ts",
         "src/modules/pattern/features/header/header.component.ts",
+        "src/modules/pattern/features/operations/operations.component.ts",
         "src/modules/pattern/features/stepper/stepper.component.ts",
         "src/modules/pattern/features/tab-group/tab-group.component.ts",
         "src/modules/pattern/features/table/inline-table.component.ts",
@@ -212,6 +243,19 @@
         "src/modules/utility/features/workspace/queue/queue.component.ts",
         "src/modules/utility/features/workspace/request/request.component.ts",
         "src/modules/utility/features/workspace/workspace.component.ts"
+      ]
+    },
+    {
+      "entry": "components/calendar",
+      "kind": "UI group",
+      "interactiveDemo": null,
+      "demoStatus": "source present",
+      "batch": "existing",
+      "useCases": "Delivery schedule and selected order details",
+      "desktop": "Not individually recorded on this public pin",
+      "mobile": "Not individually recorded on this public pin",
+      "sources": [
+        "src/modules/pattern/features/operations/operations.component.ts"
       ]
     },
     {
@@ -326,11 +370,23 @@
         "src/modules/page/features/role/pages/role-record-page.component.ts",
         "src/modules/page/reference/page-reference.component.ts",
         "src/modules/pattern/features/composition/composition.component.ts",
+        "src/modules/pattern/features/operations/operations.component.ts",
         "src/modules/pattern/features/tab-group/tab-group.component.ts",
         "src/modules/pattern/features/table/table.component.ts",
         "src/modules/utility/features/workspace/activity/activity.component.ts",
         "src/modules/utility/features/workspace/queue/queue.component.ts"
       ]
+    },
+    {
+      "entry": "components/dispatch-board",
+      "kind": "UI group",
+      "interactiveDemo": null,
+      "demoStatus": "gap",
+      "batch": 3,
+      "useCases": "Pending functional demo",
+      "desktop": "Not individually recorded on this public pin",
+      "mobile": "Not individually recorded on this public pin",
+      "sources": []
     },
     {
       "entry": "components/editor",
@@ -395,19 +451,6 @@
       "mobile": "Not individually recorded on this public pin",
       "sources": [
         "src/modules/component/features/query-builder/query-builder.component.ts"
-      ]
-    },
-    {
-      "entry": "components/history",
-      "kind": "UI group",
-      "interactiveDemo": null,
-      "demoStatus": "source present",
-      "batch": "existing",
-      "useCases": "Local actions and audit chronology",
-      "desktop": "Not individually recorded on this public pin",
-      "mobile": "Not individually recorded on this public pin",
-      "sources": [
-        "src/modules/utility/features/workspace/activity/activity.component.ts"
       ]
     },
     {
@@ -498,6 +541,17 @@
       "sources": [
         "src/modules/component/features/kanban/kanban.component.ts"
       ]
+    },
+    {
+      "entry": "components/map-panel",
+      "kind": "UI group",
+      "interactiveDemo": null,
+      "demoStatus": "gap",
+      "batch": 3,
+      "useCases": "Pending functional demo",
+      "desktop": "Not individually recorded on this public pin",
+      "mobile": "Not individually recorded on this public pin",
+      "sources": []
     },
     {
       "entry": "components/mini-editor",
@@ -593,6 +647,19 @@
       ]
     },
     {
+      "entry": "components/print-sheet",
+      "kind": "UI group",
+      "interactiveDemo": null,
+      "demoStatus": "source present",
+      "batch": "existing",
+      "useCases": "A4 and A5 delivery slips",
+      "desktop": "Not individually recorded on this public pin",
+      "mobile": "Not individually recorded on this public pin",
+      "sources": [
+        "src/modules/pattern/features/operations/operations.component.ts"
+      ]
+    },
+    {
       "entry": "components/query-bar",
       "kind": "UI group",
       "interactiveDemo": null,
@@ -632,6 +699,17 @@
       "sources": [
         "src/modules/component/features/query-builder/query-builder.component.ts"
       ]
+    },
+    {
+      "entry": "components/scheduler",
+      "kind": "UI group",
+      "interactiveDemo": null,
+      "demoStatus": "gap",
+      "batch": 3,
+      "useCases": "Pending functional demo",
+      "desktop": "Not individually recorded on this public pin",
+      "mobile": "Not individually recorded on this public pin",
+      "sources": []
     },
     {
       "entry": "components/section",
@@ -902,6 +980,20 @@
       ]
     },
     {
+      "entry": "components/timeline",
+      "kind": "UI group",
+      "interactiveDemo": null,
+      "demoStatus": "source present",
+      "batch": "existing",
+      "useCases": "Workspace actions and delivery milestones grouped by day",
+      "desktop": "Not individually recorded on this public pin",
+      "mobile": "Not individually recorded on this public pin",
+      "sources": [
+        "src/modules/pattern/features/operations/operations.component.ts",
+        "src/modules/utility/features/workspace/activity/activity.component.ts"
+      ]
+    },
+    {
       "entry": "components/tree",
       "kind": "UI group",
       "interactiveDemo": {
@@ -946,6 +1038,17 @@
       "sources": [
         "src/modules/page/components/entity-facts.component.ts"
       ]
+    },
+    {
+      "entry": "components/view-tabs",
+      "kind": "UI group",
+      "interactiveDemo": null,
+      "demoStatus": "gap",
+      "batch": 3,
+      "useCases": "Pending functional demo",
+      "desktop": "Not individually recorded on this public pin",
+      "mobile": "Not individually recorded on this public pin",
+      "sources": []
     },
     {
       "entry": "components/window",
@@ -1130,6 +1233,7 @@
         "src/modules/page/features/role/components/role-permission-editor.component.ts",
         "src/modules/pattern/components/form-editor.component.ts",
         "src/modules/pattern/features/header/header.component.ts",
+        "src/modules/pattern/features/operations/operations.component.ts",
         "src/modules/pattern/features/stepper/stepper.component.ts",
         "src/modules/pattern/features/tab-group/tab-group.component.ts",
         "src/modules/pattern/features/table/inline-table.component.ts",
@@ -1249,7 +1353,7 @@
       ]
     },
     {
-      "entry": "forms/segmented",
+      "entry": "forms/scan-input",
       "kind": "UI group",
       "interactiveDemo": null,
       "demoStatus": "gap",
@@ -1258,6 +1362,19 @@
       "desktop": "Not individually recorded on this public pin",
       "mobile": "Not individually recorded on this public pin",
       "sources": []
+    },
+    {
+      "entry": "forms/segmented",
+      "kind": "UI group",
+      "interactiveDemo": null,
+      "demoStatus": "source present",
+      "batch": "existing",
+      "useCases": "Order reporting period selection",
+      "desktop": "Not individually recorded on this public pin",
+      "mobile": "Not individually recorded on this public pin",
+      "sources": [
+        "src/modules/pattern/features/operations/operations.component.ts"
+      ]
     },
     {
       "entry": "forms/select",
@@ -1306,6 +1423,7 @@
         "src/modules/page/components/entity-form-sections.component.ts",
         "src/modules/page/features/role/components/role-information-form.component.ts",
         "src/modules/pattern/components/form-editor.component.ts",
+        "src/modules/pattern/features/operations/operations.component.ts",
         "src/modules/pattern/features/tab-group/tab-group.component.ts",
         "src/modules/service/features/confirm/confirm/confirm.component.ts",
         "src/modules/service/features/confirm/with-date/with-date.component.ts",
@@ -1534,6 +1652,17 @@
     },
     {
       "entry": "services/persistence",
+      "kind": "service",
+      "interactiveDemo": null,
+      "demoStatus": "gap",
+      "batch": 3,
+      "useCases": "Pending functional demo",
+      "desktop": "Not individually recorded on this public pin",
+      "mobile": "Not individually recorded on this public pin",
+      "sources": []
+    },
+    {
+      "entry": "services/query-params",
       "kind": "service",
       "interactiveDemo": null,
       "demoStatus": "gap",

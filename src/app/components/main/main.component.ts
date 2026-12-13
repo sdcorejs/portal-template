@@ -237,7 +237,7 @@ export class MainComponent {
             { path: '/utility/workspace/files', permission: SD_PERMISSION_PUBLIC, title: 'Kho tài liệu · File Explorer' },
             { path: '/utility/workspace/designer', permission: SD_PERMISSION_PUBLIC, title: 'Thiết kế · Form Builder' },
             { path: '/utility/workspace/request', permission: SD_PERMISSION_PUBLIC, title: 'Gửi đề nghị · Form Render' },
-            { path: '/utility/workspace/activity', permission: SD_PERMISSION_PUBLIC, title: 'Hoạt động · History & Diff' },
+            { path: '/utility/workspace/activity', permission: SD_PERMISSION_PUBLIC, title: 'Hoạt động · Timeline & Diff' },
           ],
         },
         {
@@ -256,8 +256,8 @@ export class MainComponent {
         .filter(([id]) => id !== 'composition')
         .map(([id, group]) => ({
           title: group.name,
-          icon: id === 'table' ? 'table_chart' : id === 'score' ? 'analytics' : 'widgets',
-          ...(id === 'header' || id === 'table'
+          icon: id === 'operations' ? 'local_shipping' : id === 'table' ? 'table_chart' : id === 'score' ? 'analytics' : 'widgets',
+          ...(id === 'header' || id === 'table' || id === 'operations'
             ? {
                 children: group.variants.map(variant => ({
                   title: variant[1],

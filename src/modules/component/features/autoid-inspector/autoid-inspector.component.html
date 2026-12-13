@@ -67,7 +67,9 @@
           }}
         </p>
       }
-      <sd-autoid-inspector [enabled]="nativeEnabled()" [config]="{ root: fixture, extraRequireSelectors: ['input', 'button'] }" />
+      <sd-autoid-inspector
+        [disabled]="!enabled()"
+        [config]="{ root: fixture, includeOverlays: false, extraRequireSelectors: ['input', 'button'] }" />
     </section>
     <section class="lab-card">
       <h2>{{ t('2. Kiểm tra và tải kết quả', '2. Audit and download') }}</h2>

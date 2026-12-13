@@ -46,7 +46,9 @@
       </sd-section>
     </div>
     <div class="col-lg-6">
-      <sd-section title="Lịch sử workspace" icon="history"><div class="p-16"><sd-history [items]="store.history()" /></div></sd-section>
+      <sd-section title="Lịch sử workspace" icon="history"
+        ><div class="p-16"><sd-timeline [items]="store.history()" /></div
+      ></sd-section>
     </div>
   </div>
 </div>

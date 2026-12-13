@@ -1,7 +1,7 @@
 import { computed, Injectable, signal, type OnDestroy } from '@angular/core';
 import type { SdFileExplorerItem } from '@sdcorejs/angular/components/file-explorer';
 import type { SdFormGenericSchema } from '@sdcorejs/angular/components/form-generic';
-import type { SdHistoryItem } from '@sdcorejs/angular/components/history';
+import type { SdTimelineItem } from '@sdcorejs/angular/components/timeline';
 import type { SdUploadFileDetail } from '@sdcorejs/angular/components/upload-file';
 import { WORKSPACE_SCHEMA, WORKSPACE_SAMPLE_VALUE, WORKSPACE_TEAMS } from './workspace.seed';
 
@@ -28,7 +28,7 @@ export interface WorkspaceChange {
 export class WorkspaceStore implements OnDestroy {
   readonly requests = signal<WorkspaceRequest[]>([]);
   readonly files = signal<SdFileExplorerItem[]>([]);
-  readonly history = signal<SdHistoryItem['items']>([]);
+  readonly history = signal<SdTimelineItem[]>([]);
   readonly lastChange = signal<WorkspaceChange | null>(null);
   readonly publishedSchema = signal<SdFormGenericSchema>(structuredClone(WORKSPACE_SCHEMA));
   readonly draftSchema = signal<SdFormGenericSchema>(structuredClone(WORKSPACE_SCHEMA));
@@ -127,11 +127,17 @@ export class WorkspaceStore implements OnDestroy {
     ]);
     this.history.set([
       {
-        title: 'Workspace demo đã khởi tạo',
-        date: '2026-10-02T08:00:00Z',
-        actor: 'demo',
+        id: 'init',
+        at: '2026-10-02T08:00:00Z',
+        actor: { name: 'demo' },
         source: 'Dữ liệu mẫu',
-        description: '24 đề nghị giả lập. Thiết kế biểu mẫu, gửi hồ sơ và theo dõi thay đổi trong cùng phiên.',
+        content: {
+          layout: 'event',
+          data: {
+            title: 'Workspace demo đã khởi tạo',
+            note: '24 đề nghị giả lập. Thiết kế biểu mẫu, gửi hồ sơ và theo dõi thay đổi trong cùng phiên.',
+          },
+        },
       },
     ]);
     this.resetVersion.update(value => value + 1);
@@ -253,16 +259,19 @@ export class WorkspaceStore implements OnDestroy {
         },
       ];
     });
+  private eventId = 0;
   recordEvent(title: string, description: string): void {
     this.history.update(items =>
       [
         {
-          title,
-          description,
-          date: new Date().toISOString(),
-          actor: 'demo',
+          id: 'event-' + ++this.eventId,
+          at: new Date().toISOString(),
+          actor: { name: 'demo' },
           source: 'Workspace',
-          status: { title: 'Hoàn tất', color: 'success' as const },
+          content: {
+            layout: 'event' as const,
+            data: { title, note: description, badge: { title: 'Hoàn tất', color: 'success' as const } },
+          },
         },
         ...items,
       ].slice(0, 50)

@@ -14,7 +14,7 @@ export const patternRoutes: Routes = [
     drawers: 'drawer',
     compositions: 'composition',
   }).map(([path, redirectTo]) => ({ path, redirectTo })),
-  { path: '', pathMatch: 'full', redirectTo: 'header/page' },
+  { path: '', pathMatch: 'full', redirectTo: 'operations/overview' },
   ...['title', 'description', 'detail', 'status', 'actions', 'editing'].map(id => ({
     path: 'header/' + id,
     pathMatch: 'full' as const,

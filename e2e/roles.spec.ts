@@ -164,6 +164,9 @@ test('unsaved guard supports cancel/discard and browser Back; explicit save pers
   await name.fill('Bản nháp');
   await page.evaluate(() => history.back());
   await button(page, 'Tiếp tục chỉnh sửa').click();
+  // Chờ dialog đóng và Router khôi phục URL sau khi hủy thao tác Back.
+  await expect(page.getByRole('dialog')).toBeHidden();
+  await expect(page).toHaveURL(root('matrix') + '/role-sales/update');
   await expect(name).toHaveValue('Bản nháp');
   await button(page, 'Quay lại').click();
   await discardUnsavedChanges(page);

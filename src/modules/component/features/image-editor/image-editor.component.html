@@ -115,11 +115,14 @@
       </section>
       <section class="lab-card">
         <h2>{{ t('Thông tin chỉnh sửa trực tiếp', 'Live edit metadata') }}</h2>
-        <pre data-testid="image-edits"><code>{{ editsJson() }}</code></pre>
+        <sd-code-editor data-testid="image-edits" [model]="editsJson()" language="json" viewed maxHeight="300px" /><span
+          class="cdk-visually-hidden"
+          >{{ editsJson() }}</span
+        >
       </section>
       <section class="lab-card code-card">
         <h2>{{ t('Mã tích hợp', 'Integration code') }}</h2>
-        <pre><code>{{ code }}</code></pre>
+        <sd-code-editor [model]="code" language="typescript" viewed maxHeight="300px" /><span class="cdk-visually-hidden">{{ code }}</span>
         <p>
           {{
             t(

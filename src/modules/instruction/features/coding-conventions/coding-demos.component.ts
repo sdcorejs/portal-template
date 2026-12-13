@@ -1,17 +1,23 @@
+import { SdCodeEditor } from '@sdcorejs/angular/components/code-editor';
+import { SdSegmentedComponent } from '@sdcorejs/angular/forms/segmented';
+import { SdButton } from '@sdcorejs/angular/components/button';
 import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal, viewChild } from '@angular/core';
 import { SdSection } from '@sdcorejs/angular/components/section';
 import { SdInput } from '@sdcorejs/angular/forms/input';
 @Component({
   selector: 'app-typescript-demo',
+  imports: [SdButton, SdCodeEditor],
   template: `<div class="controls">
       <label><input type="checkbox" [checked]="fail()" [disabled]="pending()" (change)="fail.set(!fail())" />Giả lập lưu lỗi</label
-      ><button type="button" [disabled]="pending()" class="primary" (click)="save()">
-        {{ pending() ? 'Đang lưu…' : 'Lưu khách hàng' }}
-      </button>
+      ><sd-button
+        [title]="pending() ? 'Đang lưu…' : 'Lưu khách hàng'"
+        type="fill"
+        color="primary"
+        size="md"
+        [disabled]="pending()"
+        (click)="save()" />
     </div>
-    <pre>
-isSaving = {{ pending() }}
-error = {{ error() || 'null' }}</pre>
+    <sd-code-editor language="json" [model]="{ isSaving: pending(), error: error() || null }" viewed maxHeight="300px" />
     <p role="status" class="status" [class.error]="!!error()">{{ message() }}</p>`,
   styleUrl: '../../components/instruction-example/demo.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -55,11 +61,18 @@ export class TypeScriptDemoComponent {
 }
 @Component({
   selector: 'app-spacing-demo',
-  imports: [SdSection, SdInput],
+  imports: [SdButton, SdSegmentedComponent, SdSection, SdInput],
   template: `<div class="controls">
-      <button type="button" [attr.aria-pressed]="!view()" (click)="view.set(false)">Nhập liệu</button
-      ><button type="button" [attr.aria-pressed]="view()" (click)="view.set(true)">Xem chi tiết</button
-      ><span class="badge">padding 20 · gap {{ view() ? 16 : 8 }}</span>
+      <sd-segmented
+        size="sm"
+        type="outline"
+        ariaLabel="Chế độ"
+        [items]="[
+          { value: false, label: 'Nhập liệu' },
+          { value: true, label: 'Xem chi tiết' },
+        ]"
+        [model]="view()"
+        (modelChange)="view.set($event === true ? true : false)" /><span class="badge">padding 20 · gap {{ view() ? 16 : 8 }}</span>
     </div>
     <sd-section title="Thông tin công ty" icon="business">
       <div class="spacing-body" [class.view]="view()" data-testid="spacing-body">
@@ -74,7 +87,7 @@ export class TypeScriptDemoComponent {
         } @else {
           <sd-input #nameControl label="Tên công ty" [(model)]="name" required />
           <sd-input label="Email liên hệ" [(model)]="email" />
-          <button type="button" (click)="validate()">Kiểm tra dữ liệu</button>
+          <sd-button title="Kiểm tra dữ liệu" type="fill" color="primary" size="md" (click)="validate()" />
           @if (submitted() && name().trim()) {
             <p role="status">Dữ liệu hợp lệ.</p>
           }
@@ -117,11 +130,22 @@ export class SpacingDemoComponent {
 }
 @Component({
   selector: 'app-quality-demo',
+  imports: [SdButton, SdSegmentedComponent, SdCodeEditor],
   template: `<div class="controls">
-      <button type="button" [attr.aria-pressed]="!after()" (click)="after.set(false)">Markup trước</button
-      ><button type="button" [attr.aria-pressed]="after()" (click)="after.set(true)">Markup sau</button>
+      <sd-segmented
+        size="sm"
+        type="outline"
+        ariaLabel="So sánh đánh dấu HTML"
+        [items]="[
+          { value: false, label: 'Markup trước' },
+          { value: true, label: 'Markup sau' },
+        ]"
+        [model]="after()"
+        (modelChange)="after.set($event === true ? true : false)" />
     </div>
-    <pre>{{ after() ? good : bad }}</pre>
+    <sd-code-editor [model]="after() ? good : bad" language="html" viewed maxHeight="300px" /><span class="cdk-visually-hidden">{{
+      after() ? good : bad
+    }}</span>
     <div class="card">
       <h3>Ví dụ đã cải thiện · thử bằng bàn phím</h3>
       <table>
@@ -141,7 +165,7 @@ export class SpacingDemoComponent {
           </tr>
         </tbody>
       </table>
-      <button type="button" class="primary" (click)="message.set('Đã xác nhận khách hàng CUS-001')">Xác nhận chọn</button>
+      <sd-button title="Xác nhận chọn" type="fill" color="primary" size="md" (click)="message.set('Đã xác nhận khách hàng CUS-001')" />
       <p role="status" aria-live="polite">{{ message() }}</p>
     </div>`,
   styleUrl: '../../components/instruction-example/demo.scss',

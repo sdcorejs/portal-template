@@ -1,3 +1,4 @@
+import { SdCodeEditor } from '@sdcorejs/angular/components/code-editor';
 import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject, signal, viewChild } from '@angular/core';
 import { SdTabComponent } from '@sdcorejs/angular/components/tab-router';
 import { SdButton } from '@sdcorejs/angular/components/button';
@@ -9,7 +10,7 @@ import { DemoLabFrameComponent } from '../../../../shared/demo-lab/demo-lab-fram
 @Component({
   selector: 'app-image-editor-demo',
   standalone: true,
-  imports: [DemoLabFrameComponent, SdButton, SdImageEditor],
+  imports: [SdCodeEditor, DemoLabFrameComponent, SdButton, SdImageEditor],
   templateUrl: './image-editor.component.html',
   styleUrls: ['../../../../shared/demo-lab/demo-lab.scss', './image-editor.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,

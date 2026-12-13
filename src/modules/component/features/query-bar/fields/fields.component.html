@@ -11,9 +11,11 @@
       </div></sd-section
     >
 
-    <sd-section title="filters() — sau khi thao tác" icon="data_object" class="mb-16"
+    <sd-section title="Bộ lọc hiện tại" icon="data_object" class="mb-16"
       ><div class="demo-section-content">
-        <pre class="json">{{ filtersJson() }}</pre>
+        <sd-code-editor [model]="filtersJson()" language="json" viewed maxHeight="300px" /><span class="cdk-visually-hidden">{{
+          filtersJson()
+        }}</span>
       </div></sd-section
     >
 

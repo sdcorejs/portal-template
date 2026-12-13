@@ -1,3 +1,4 @@
+import { SdButton } from '@sdcorejs/angular/components/button';
 import { SdTabComponent } from '@sdcorejs/angular/components/tab-router';
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
@@ -21,7 +22,7 @@ interface Employee {
 @Component({
   selector: 'app-query-bar-basic',
   standalone: true,
-  imports: [CommonModule, FormsModule, SdCodeEditor, SdPageComponent, SdQueryBar, SdSection, SdSwitch],
+  imports: [SdButton, CommonModule, FormsModule, SdCodeEditor, SdPageComponent, SdQueryBar, SdSection, SdSwitch],
   templateUrl: './basic.component.html',
   styleUrls: ['./basic.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,

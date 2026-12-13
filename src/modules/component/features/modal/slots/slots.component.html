@@ -37,9 +37,12 @@
 <!-- 1. Header slots -->
 <sd-modal #headerSlots title="Tài liệu hợp đồng — DH-2025-0042" width="640px">
   <span sdHeaderLeft class="status-chip status-chip--active">Active</span>
-  <button sdHeaderRight type="button" class="icon-btn" title="Sao chép link">🔗</button>
+  <sd-button sdHeaderRight type="text" prefixIcon="link" tooltip="Sao chép liên kết trang" (click)="copyLink()" />
 
   <div class="modal-body">
+    @if (copyStatus()) {
+      <p role="status">{{ copyStatus() }}</p>
+    }
     <p>Hợp đồng số <strong>DH-2025-0042</strong> ký ngày 15/01/2025, hiệu lực 12 tháng.</p>
     <p>Sử dụng <code>sdHeaderLeft</code> để thêm chip status, <code>sdHeaderRight</code> để thêm action icon (đứng trước nút X).</p>
   </div>

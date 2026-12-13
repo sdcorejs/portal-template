@@ -19,8 +19,8 @@ export default {
       result: 'Nút focus đưa bàn phím vào quantity; output cập nhật thông báo parent.',
     },
   ],
-  exercise: 'Đổi đơn giá, tăng số lượng, bấm Thêm hàng rồi Focus số lượng. Reset trả cả parent và child về mặc định.',
-  expected: 'Total luôn bằng đơn giá × quantity. Parent nhận đúng tổng tại thời điểm bấm.',
+  exercise: 'Đổi đơn giá, tăng số lượng, bấm Thêm hàng rồi Focus số lượng. Đặt lại ví dụ để khôi phục dữ liệu ban đầu.',
+  expected: 'Tổng tiền bằng đơn giá × số lượng. Khi bạn thêm hàng, component cha nhận đúng tổng tiền.',
   exampleCode:
     'readonly price = signal(120000);\nreadonly quantity = signal(1);\nreadonly lastAdded = signal<number | null>(null);\nonAdded(total: number) { this.lastAdded.set(total); }',
   pitfalls: [

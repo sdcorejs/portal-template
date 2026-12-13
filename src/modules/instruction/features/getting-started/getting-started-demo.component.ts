@@ -1,13 +1,18 @@
+import { SdSegmentedComponent } from '@sdcorejs/angular/forms/segmented';
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 @Component({
   selector: 'app-overview-demo',
-  imports: [RouterLink],
+  imports: [SdSegmentedComponent, RouterLink],
   template: `
     <div class="controls">
-      @for (item of options; track item.id) {
-        <button type="button" [attr.aria-pressed]="selected() === item.id" (click)="selected.set(item.id)">{{ item.title }}</button>
-      }
+      <sd-segmented
+        size="sm"
+        type="outline"
+        ariaLabel="Chọn nội dung"
+        [items]="modes"
+        [model]="selected()"
+        (modelChange)="selectMode($event)" />
     </div>
     <div class="card">
       <h3>{{ choice().title }}</h3>
@@ -45,6 +50,10 @@ export class OverviewDemoComponent {
       path: '/page/company',
     },
   ];
+  readonly modes = this.options.map(item => ({ value: item.id, label: item.title }));
+  selectMode(value: unknown): void {
+    if (typeof value === 'string') this.selected.set(value);
+  }
   readonly choice = computed(() => this.options.find(item => item.id === this.selected())!);
 }
 @Component({

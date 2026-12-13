@@ -1,8 +1,9 @@
+import { SdSegmentedComponent } from '@sdcorejs/angular/forms/segmented';
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 @Component({
   selector: 'app-architecture',
-  imports: [RouterLink],
+  imports: [RouterLink, SdSegmentedComponent],
   templateUrl: './architecture.component.html',
   styleUrl: '../../../components/instruction-example/demo.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -105,7 +105,9 @@
     </section>
     <section class="lab-card code-card">
       <h2>{{ t('Mã tích hợp', 'Integration code') }}</h2>
-      <pre><code>{{ optionCode() }}</code></pre>
+      <sd-code-editor [model]="optionCode()" language="typescript" viewed maxHeight="300px" /><span class="cdk-visually-hidden">{{
+        optionCode()
+      }}</span>
       <p>
         {{
           t(

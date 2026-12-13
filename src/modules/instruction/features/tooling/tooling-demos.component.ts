@@ -1,7 +1,9 @@
+import { SdButton } from '@sdcorejs/angular/components/button';
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 @Component({
   selector: 'app-git-demo',
+  imports: [SdButton],
   template: `<label
       ><input type="checkbox" [checked]="dirty()" (change)="dirty.set(!dirty()); synced.set(false)" />Working tree có thay đổi chưa
       lưu</label
@@ -14,7 +16,13 @@ import { RouterLink } from '@angular/router';
       ghim</label
     >
     <p class="status" role="status">{{ advice() }}</p>
-    <button type="button" [disabled]="dirty() || !branch()" (click)="sync()">Mô phỏng đồng bộ theo branch</button>
+    <sd-button
+      title="Mô phỏng đồng bộ theo branch"
+      type="fill"
+      color="primary"
+      size="md"
+      [disabled]="dirty() || !branch()"
+      (click)="sync()" />
     <p>Không có lệnh Git nào được thực thi. Với checkout tái lập, dùng commit gitlink; không cần branch tương ứng.</p>`,
   styleUrl: '../../components/instruction-example/demo.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

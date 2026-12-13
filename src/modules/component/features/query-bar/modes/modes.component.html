@@ -1,4 +1,4 @@
-<sd-page title="sd-query-bar — Modes & Density" [description]="pageDescription()">
+<sd-page title="Thanh bộ lọc · Chế độ hiển thị" [description]="pageDescription()">
   <div class="demo-page-body">
     <div class="row row-sm mx-0">
       <!-- CỘT TRÁI: TOGGLES -->
@@ -6,14 +6,22 @@
         <sd-section title="Thuộc tính" icon="settings"
           ><div class="demo-property-content">
             <div class="d-flex flex-column gap-12">
-              <app-demo-property label="mode">
-                <span propertyDescription>popover (compact) vs inline (GitLab-style)</span>
-                <sd-select [items]="modeOptions" valueField="id" displayField="name" [(model)]="mode" hideInlineError size="sm"></sd-select
+              <app-demo-property label="Bố cục">
+                <span propertyDescription><code>mode</code> · Mở bộ lọc trong cửa sổ nhỏ hoặc chỉnh ngay trên thanh.</span>
+                <sd-select
+                  [clearable]="false"
+                  [items]="modeOptions"
+                  valueField="id"
+                  displayField="name"
+                  [(model)]="mode"
+                  hideInlineError
+                  size="sm"></sd-select
               ></app-demo-property>
 
-              <app-demo-property label="density">
-                <span propertyDescription>Chiều cao chip + control</span>
+              <app-demo-property label="Kích cỡ">
+                <span propertyDescription><code>density</code> · Chiều cao của mỗi thẻ bộ lọc.</span>
                 <sd-select
+                  [clearable]="false"
                   [items]="densityOptions"
                   valueField="id"
                   displayField="name"
@@ -22,28 +30,28 @@
                   size="sm"></sd-select
               ></app-demo-property>
 
-              <app-demo-property label="showSearch">
-                <span propertyDescription>Free-text search box bên trái</span>
+              <app-demo-property label="Tìm kiếm">
+                <span propertyDescription><code>showSearch</code> · Hiển thị ô tìm kiếm tự do.</span>
                 <sd-switch [(model)]="showSearch" hideInlineError size="sm"></sd-switch
               ></app-demo-property>
 
-              <app-demo-property label="showLogicToggle">
-                <span propertyDescription>AND/OR — chỉ render khi có ≥2 chip</span>
+              <app-demo-property label="AND / OR">
+                <span propertyDescription><code>showLogicToggle</code> · Chọn cách kết hợp khi có ít nhất hai điều kiện.</span>
                 <sd-switch [(model)]="showLogicToggle" hideInlineError size="sm"></sd-switch
               ></app-demo-property>
 
-              <app-demo-property label="showOperatorOnChip">
-                <span propertyDescription>In operator label lên mặt chip</span>
+              <app-demo-property label="Toán tử">
+                <span propertyDescription><code>showOperatorOnChip</code> · Hiện toán tử so sánh trên thẻ bộ lọc.</span>
                 <sd-switch [(model)]="showOperatorOnChip" hideInlineError size="sm"></sd-switch
               ></app-demo-property>
 
-              <app-demo-property label="showClearAll">
-                <span propertyDescription>Nút "Xoá hết" khi có filter</span>
+              <app-demo-property label="Xóa tất cả">
+                <span propertyDescription><code>showClearAll</code> · Hiển thị nút xóa toàn bộ điều kiện.</span>
                 <sd-switch [(model)]="showClearAll" hideInlineError size="sm"></sd-switch
               ></app-demo-property>
 
               <div class="counter mt-12">
-                apply: <strong>{{ applyCount() }}</strong> · logic: <strong>{{ logic() }}</strong>
+                Số lần áp dụng <strong>{{ applyCount() }}</strong> · <strong>{{ logic() }}</strong>
               </div>
             </div>
           </div></sd-section
@@ -53,7 +61,7 @@
       <!-- CỘT PHẢI: COMPONENT + JSON -->
       <div class="col-md-8">
         <div class="d-flex flex-column gap-16">
-          <sd-section title="Component" icon="visibility"
+          <sd-section title="Xem trước" icon="visibility"
             ><div class="demo-section-content">
               <sd-query-bar
                 [fields]="fields"
@@ -70,9 +78,11 @@
               </sd-query-bar></div
           ></sd-section>
 
-          <sd-section title="Composite query() — payload gửi backend" icon="data_object"
+          <sd-section title="Dữ liệu truy vấn gửi đến máy chủ" icon="data_object"
             ><div class="demo-section-content">
-              <pre class="json">{{ queryJson() }}</pre>
+              <sd-code-editor [model]="queryJson()" language="json" viewed maxHeight="300px" /><span class="cdk-visually-hidden">{{
+                queryJson()
+              }}</span>
             </div></sd-section
           >
 

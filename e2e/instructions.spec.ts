@@ -18,12 +18,12 @@ test('setup and integration checklists expose completion', async ({ page }) => {
   for (const checkbox of await setupChecks.all()) await checkbox.check();
   await expect(demo(page).getByRole('link', { name: 'Review Portal' })).toBeVisible();
   await page.goto('/instruction/architecture/integration');
-  await demo(page).getByRole('button', { name: 'Git submodule', exact: true }).click();
+  await demo(page).getByRole('radio', { name: 'Git submodule', exact: true }).click();
   const integrationChecks = demo(page).getByRole('checkbox');
   await expect(integrationChecks).toHaveCount(5);
   for (const checkbox of await integrationChecks.all()) await checkbox.check();
   await expect(demo(page).getByRole('status')).toContainText('Đủ 5 điểm');
-  await page.getByRole('button', { name: 'Reset ví dụ', exact: true }).click();
+  await page.getByRole('button', { name: 'Đặt lại ví dụ', exact: true }).click();
   await expect(demo(page).getByRole('status')).toContainText('Còn thiếu');
 });
 test('async TypeScript example clears pending on failure and retry', async ({ page }) => {
@@ -53,7 +53,7 @@ test('git workflow blocks dirty checkout and theme warns about low contrast', as
   await page.goto('/instruction/custom-theme/guide');
   await demo(page).getByLabel('Primary', { exact: true }).fill('#ffffff');
   await expect(demo(page).getByRole('status')).toContainText('Chưa đạt');
-  await page.getByRole('button', { name: 'Reset ví dụ', exact: true }).click();
+  await page.getByRole('button', { name: 'Đặt lại ví dụ', exact: true }).click();
   await expect(demo(page).getByLabel('Primary', { exact: true })).toHaveValue('#2a66f4');
   await demo(page).getByRole('link', { name: 'Mở công cụ tạo palette →' }).click();
   await expect(page).toHaveURL(/custom-theme\/tool$/);
@@ -64,9 +64,9 @@ test('copy code and open verified UI screenshot', async ({ page, context }) => {
   await page.getByText('Ảnh giao diện thật · Core 22.2.8', { exact: true }).click();
   await expect(page.locator('.ui-evidence img')).toBeVisible();
   expect(await page.locator('.ui-evidence img').evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
-  await page.getByRole('button', { name: 'Code minh họa', exact: true }).click();
-  await page.getByRole('button', { name: 'Sao chép code', exact: true }).click();
-  await expect(page.getByText('Đã sao chép', { exact: true })).toBeVisible();
+  await page.getByRole('radio', { name: 'Mã mẫu', exact: true }).click();
+  await page.locator('app-instruction-example > sd-code-editor').getByRole('button', { name: /Copy/ }).click();
+  await expect(page.locator('app-instruction-example > sd-code-editor').getByRole('button', { name: /Copied/ })).toBeVisible();
   expect(await page.evaluate(() => navigator.clipboard.readText())).toContain('readonly price = signal(120000)');
 });
 test('tab router keeps lesson title, icon and independent lesson state', async ({ page }) => {
@@ -104,9 +104,9 @@ for (const article of INSTRUCTIONS) {
     await expect(image).toBeVisible();
     await expect.poll(() => image.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
     await expect(demo(page)).toBeAttached();
-    await page.getByRole('button', { name: 'Code minh họa', exact: true }).click();
-    await expect(page.getByRole('button', { name: 'Sao chép code', exact: true })).toBeVisible();
-    await page.getByRole('button', { name: 'Reset ví dụ', exact: true }).click();
+    await page.getByRole('radio', { name: 'Mã mẫu', exact: true }).click();
+    await expect(page.locator('app-instruction-example > sd-code-editor').getByRole('button', { name: /Copy/ })).toBeVisible();
+    await page.getByRole('button', { name: article.id === 'portal-config' ? 'Bỏ thay đổi' : 'Đặt lại ví dụ', exact: true }).click();
     await expect(demo(page)).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     expect(errors).toEqual([]);
@@ -129,7 +129,7 @@ test('signal input, model, output, query and reset work together', async ({ page
   await expect(demo(page).getByRole('status')).toContainText('750');
   await demo(page).getByRole('button', { name: 'Focus số lượng' }).click();
   await expect(demo(page).getByLabel('Số lượng', { exact: true })).toBeFocused();
-  await page.getByRole('button', { name: 'Reset ví dụ', exact: true }).click();
+  await page.getByRole('button', { name: 'Đặt lại ví dụ', exact: true }).click();
   await expect(demo(page).getByLabel('Số lượng', { exact: true })).toHaveValue('1');
   await expect(demo(page).getByRole('status')).toContainText('Chưa nhận');
 });
@@ -200,7 +200,7 @@ test('spacing, validation and view density', async ({ page }) => {
   await demo(page).getByLabel('Tên công ty', { exact: false }).fill('');
   await demo(page).getByRole('button', { name: 'Kiểm tra dữ liệu' }).click();
   await expect(demo(page)).toContainText('Vui lòng nhập thông tin');
-  await demo(page).getByRole('button', { name: 'Xem chi tiết', exact: true }).click();
+  await demo(page).getByRole('radio', { name: 'Xem chi tiết', exact: true }).click();
   await expect(body).toHaveCSS('gap', '16px');
 });
 test('zoom keyboard focus return and mobile containment', async ({ page }) => {
@@ -220,10 +220,43 @@ test('zoom keyboard focus return and mobile containment', async ({ page }) => {
 test('portal configuration keeps sidebar selection after reload', async ({ page }) => {
   await page.goto('/instruction/portal-config');
   const select = demo(page).locator('sd-select').first();
-  await select.click();
+  await select.getByRole('combobox').click();
   await page.getByRole('option', { name: /Version 2/ }).click();
   await demo(page).getByRole('button', { name: 'Lưu & Tải lại' }).click();
   await expect(demo(page).locator('sd-select').first()).toContainText('Version 2');
   await page.reload();
   await expect(demo(page).locator('sd-select').first()).toContainText('Version 2');
+});
+
+test('Portal previews changes without saving and keeps a draft while reading code', async ({ page }) => {
+  await page.goto('/instruction/portal-config');
+  const config = demo(page);
+  const save = config.getByRole('button', { name: 'Lưu & Tải lại' });
+  await expect(save).toBeDisabled();
+  await expect(config.locator('.preview')).toContainText('Sidebar V1');
+  for (const [field, option] of [
+    ['Phiên bản sidebar', 'Version 3'],
+    ['Ngôn ngữ Core UI', 'English'],
+    ['Định dạng số', 'Hoa Kỳ'],
+  ]) {
+    await config.locator('sd-select').filter({ hasText: field }).getByRole('combobox').click();
+    await page.getByRole('option', { name: new RegExp(option) }).click();
+  }
+  await config.getByRole('switch').click();
+  await expect(config.locator('.preview')).toContainText('Sidebar V3');
+  await expect(config.locator('dd')).toHaveText(['English', '1,234,567.89', 'Bật']);
+  await expect(save).toBeEnabled();
+  await page.getByRole('radio', { name: 'Mã mẫu' }).click();
+  await expect(page.locator('app-instruction-example > sd-code-editor')).toContainText('loadPortalConfig');
+  await page.getByRole('radio', { name: 'Tương tác' }).click();
+  await expect(config.locator('dd')).toHaveText(['English', '1,234,567.89', 'Bật']);
+  await config.locator('summary').click();
+  await expect(config.locator('sd-code-editor')).toContainText('DEFAULT_PORTAL_CONFIG');
+  await config.getByRole('button', { name: 'Khôi phục mặc định' }).click();
+  await page.getByRole('button', { name: 'Hủy', exact: true }).click();
+  await expect(save).toBeEnabled();
+  await page.getByRole('button', { name: 'Bỏ thay đổi' }).click();
+  await expect(save).toBeDisabled();
+  await expect(config.locator('dd')).toHaveText(['Tiếng Việt', '1.234.567,89', 'Tắt']);
+  expect(await page.evaluate(() => localStorage.getItem('portal-config'))).toBeNull();
 });

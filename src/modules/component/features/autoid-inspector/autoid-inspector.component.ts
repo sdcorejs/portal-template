@@ -1,3 +1,4 @@
+import { SdCodeEditor } from '@sdcorejs/angular/components/code-editor';
 import { ChangeDetectionStrategy, Component, computed, inject, signal, viewChild } from '@angular/core';
 import { SdTabComponent } from '@sdcorejs/angular/components/tab-router';
 import { SdButton } from '@sdcorejs/angular/components/button';
@@ -8,7 +9,7 @@ import { DemoLabFrameComponent } from '../../../../shared/demo-lab/demo-lab-fram
 @Component({
   selector: 'app-autoid-inspector-demo',
   standalone: true,
-  imports: [DemoLabFrameComponent, SdButton, SdAutoidInspector],
+  imports: [SdCodeEditor, DemoLabFrameComponent, SdButton, SdAutoidInspector],
   templateUrl: './autoid-inspector.component.html',
   styleUrls: ['../../../../shared/demo-lab/demo-lab.scss', './autoid-inspector.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,

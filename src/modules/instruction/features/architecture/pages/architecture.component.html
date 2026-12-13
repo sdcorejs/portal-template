@@ -1,6 +1,12 @@
-<div class="controls" role="group" aria-label="Cây thư mục">
-  <button type="button" [attr.aria-pressed]="treeMode() === 'blueprint'" (click)="treeMode.set('blueprint')">Module nghiệp vụ</button>
-  <button type="button" [attr.aria-pressed]="treeMode() === 'portal'" (click)="treeMode.set('portal')">Source hiện tại</button>
-</div>
+<sd-segmented
+  size="sm"
+  type="outline"
+  ariaLabel="Cây thư mục"
+  [items]="[
+    { value: 'blueprint', label: 'Module nghiệp vụ' },
+    { value: 'portal', label: 'Source hiện tại' },
+  ]"
+  [model]="treeMode()"
+  (modelChange)="treeMode.set($event === 'portal' ? 'portal' : 'blueprint')" />
 <pre tabindex="0" aria-label="Cây thư mục">{{ treeMode() === 'blueprint' ? blueprintTree : portalTree }}</pre>
 <a class="demo-link" routerLink="/page/company/customer-1/detail">Mở ví dụ đang chạy: khách hàng customer-1</a>

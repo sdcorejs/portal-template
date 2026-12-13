@@ -1,13 +1,19 @@
+import { SdSegmentedComponent } from '@sdcorejs/angular/forms/segmented';
+import { SdButton } from '@sdcorejs/angular/components/button';
 import { ChangeDetectionStrategy, Component, computed, DestroyRef, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-routing-demo',
-  imports: [RouterLink],
+  imports: [SdSegmentedComponent, RouterLink],
   template: `<div class="controls">
-      @for (action of actions; track action) {
-        <button type="button" [attr.aria-pressed]="selected() === action" (click)="selected.set(action)">{{ action }}</button>
-      }
+      <sd-segmented
+        size="sm"
+        type="outline"
+        ariaLabel="Thao tác"
+        [items]="actions"
+        [model]="selected()"
+        (modelChange)="selectAction($event)" />
     </div>
     <pre aria-label="URL kết quả">{{ url() }}</pre>
     <a class="demo-link" [routerLink]="url()">Mở {{ selected() }} →</a>`,
@@ -15,7 +21,10 @@ import { RouterLink } from '@angular/router';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class RoutingDemoComponent {
-  readonly actions = ['List', 'Create', 'Detail', 'Update'];
+  readonly actions = ['List', 'Create', 'Detail', 'Update'].map(value => ({ value, label: value }));
+  selectAction(value: unknown): void {
+    if (typeof value === 'string') this.selected.set(value);
+  }
   readonly selected = signal('List');
   readonly url = computed(
     () =>
@@ -24,6 +33,7 @@ export class RoutingDemoComponent {
 }
 @Component({
   selector: 'app-configuration-demo',
+  imports: [SdButton],
   template: `
     <div class="controls">
       <label
@@ -36,7 +46,13 @@ export class RoutingDemoComponent {
       <label><input type="checkbox" [checked]="fail()" [disabled]="pending()" (change)="fail.set(!fail())" />Giả lập lỗi 503</label>
     </div>
     <pre>GET {{ host() }}/customers</pre>
-    <button type="button" class="primary" [disabled]="pending()" (click)="send()">{{ pending() ? 'Đang tải…' : 'Gửi request' }}</button>
+    <sd-button
+      [title]="pending() ? 'Đang tải…' : 'Gửi request'"
+      type="fill"
+      color="primary"
+      size="md"
+      [disabled]="pending()"
+      (click)="send()" />
     <p role="status" [class.error]="status().startsWith('503')" class="status">{{ status() }}</p>
     @if (records().length) {
       <table>
@@ -101,9 +117,18 @@ export class ConfigurationDemoComponent {
 }
 @Component({
   selector: 'app-integration-demo',
+  imports: [SdSegmentedComponent],
   template: `<div class="controls">
-      <button type="button" [attr.aria-pressed]="source() === 'local'" (click)="source.set('local')">Module local</button
-      ><button type="button" [attr.aria-pressed]="source() === 'submodule'" (click)="source.set('submodule')">Git submodule</button>
+      <sd-segmented
+        size="sm"
+        type="outline"
+        ariaLabel="Nguồn module"
+        [items]="[
+          { value: 'local', label: 'Module local' },
+          { value: 'submodule', label: 'Git submodule' },
+        ]"
+        [model]="source()"
+        (modelChange)="source.set($event === 'submodule' ? 'submodule' : 'local')" />
     </div>
     <p>
       {{

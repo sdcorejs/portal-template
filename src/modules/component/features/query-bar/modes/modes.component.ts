@@ -31,17 +31,17 @@ interface Employee {
 })
 export class QueryBarModesComponent {
   pageDescription = signal(
-    'Toggle các thuộc tính UX của <sd-query-bar>: mode (popover/inline GitLab-style), density (compact 28 / comfortable 32), showSearch, showLogicToggle (AND/OR), showOperatorOnChip, showClearAll. Mỗi toggle ảnh hưởng cấu trúc bar trực tiếp.'
+    'Thay đổi cách nhập điều kiện, kích thước và các công cụ trên thanh bộ lọc. Xem ngay kết quả và dữ liệu gửi đến máy chủ.'
   );
 
   modeOptions = [
-    { id: 'popover', name: 'popover — Compact, click chip mở popover' },
-    { id: 'inline', name: 'inline — GitLab-style, control trên bar' },
+    { id: 'popover', name: 'Cửa sổ bật lên' },
+    { id: 'inline', name: 'Trên thanh' },
   ];
 
   densityOptions = [
-    { id: 'compact', name: 'compact — Cao 28px' },
-    { id: 'comfortable', name: 'comfortable — Cao 32px' },
+    { id: 'compact', name: 'Gọn · 28 px' },
+    { id: 'comfortable', name: 'Rộng · 32 px' },
   ];
 
   departmentOptions = [

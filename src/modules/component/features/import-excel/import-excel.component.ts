@@ -1,3 +1,4 @@
+import { SdCodeEditor } from '@sdcorejs/angular/components/code-editor';
 import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject, signal, viewChild } from '@angular/core';
 import { SdTabComponent } from '@sdcorejs/angular/components/tab-router';
 import { SdButton } from '@sdcorejs/angular/components/button';
@@ -16,7 +17,7 @@ interface AssetRow {
 @Component({
   selector: 'app-import-excel-demo',
   standalone: true,
-  imports: [DemoLabFrameComponent, SdButton, SdImportExcel],
+  imports: [SdCodeEditor, DemoLabFrameComponent, SdButton, SdImportExcel],
   templateUrl: './import-excel.component.html',
   styleUrls: ['../../../../shared/demo-lab/demo-lab.scss', './import-excel.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,

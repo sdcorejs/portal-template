@@ -45,7 +45,18 @@ export class ModalSlotsComponent {
   step = signal(1);
   totalSteps = 3;
 
+  readonly copyStatus = signal('');
+  async copyLink(): Promise<void> {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      this.copyStatus.set('Đã sao chép liên kết trang.');
+    } catch {
+      this.copyStatus.set('Không thể sao chép tự động. Bạn có thể sao chép đường dẫn trên thanh địa chỉ.');
+    }
+  }
+
   openHeader(): void {
+    this.copyStatus.set('');
     this.headerSlotsModal().open();
   }
 
@@ -89,9 +100,7 @@ export class ModalSlotsComponent {
   <span sdHeaderLeft class="status-chip status-chip--active">Active</span>
 
   <!-- sdHeaderRight — action button bên phải title (trước nút X) -->
-  <button sdHeaderRight class="icon-btn" (click)="copyLink()">
-    <mat-icon>link</mat-icon>
-  </button>
+  <sd-button sdHeaderRight type="text" prefixIcon="link" tooltip="Sao chép liên kết trang" (click)="copyLink()" />
 
   <p>Nội dung tài liệu...</p>
 </sd-modal>

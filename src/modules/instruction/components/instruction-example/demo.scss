@@ -10,7 +10,6 @@
   flex-wrap: wrap;
   margin-bottom: 16px;
 }
-button,
 .demo-link {
   display: inline-flex;
   align-items: center;
@@ -25,17 +24,10 @@ button,
   font: inherit;
   text-decoration: none;
 }
-button[aria-pressed='true'],
-button.primary {
-  color: white;
-  background: #005cca;
-  border-color: #005cca;
+sd-code-editor {
+  display: block;
+  margin: 12px 0;
 }
-button:disabled {
-  opacity: 0.55;
-  cursor: default;
-}
-button:focus-visible,
 a:focus-visible,
 input:focus-visible,
 select:focus-visible {

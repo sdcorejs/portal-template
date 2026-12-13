@@ -3,8 +3,8 @@
     <sd-section title="Component" icon="filter_alt" class="mb-16"
       ><div class="demo-section-content">
         <div class="action-row">
-          <button type="button" class="btn-link" (click)="seedSample()">Seed 3 chip mẫu</button>
-          <button type="button" class="btn-link btn-link--danger" (click)="clearAll()">Xoá hết</button>
+          <sd-button type="outline" title="Thêm 3 bộ lọc mẫu" size="sm" prefixIcon="filter_alt" (click)="seedSample()" />
+          <sd-button type="text" title="Xóa bộ lọc" size="sm" prefixIcon="filter_alt_off" (click)="clearAll()" />
           <span class="counter"
             >apply: <strong>{{ applyCount() }}</strong> · gần nhất {{ lastApply() }}</span
           >
@@ -26,9 +26,11 @@
       </div></sd-section
     >
 
-    <sd-section title="filters() — model 2-way" icon="data_object" class="mb-16"
+    <sd-section title="Bộ lọc hiện tại" icon="data_object" class="mb-16"
       ><div class="demo-section-content">
-        <pre class="json">{{ filtersJson() }}</pre>
+        <sd-code-editor [model]="filtersJson()" language="json" viewed maxHeight="300px" /><span class="cdk-visually-hidden">{{
+          filtersJson()
+        }}</span>
       </div></sd-section
     >
 

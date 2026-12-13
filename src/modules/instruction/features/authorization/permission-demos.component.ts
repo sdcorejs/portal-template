@@ -1,3 +1,4 @@
+import { SdButton } from '@sdcorejs/angular/components/button';
 import { ChangeDetectionStrategy, Component, computed, model, signal } from '@angular/core';
 import { PERMISSION_GROUPS, effectivePermissions, canViewRecord } from './permission.model';
 @Component({
@@ -50,7 +51,7 @@ export class PermissionModelDemoComponent {
 }
 @Component({
   selector: 'app-permission-checks-demo',
-  imports: [RoleGroupsComponent],
+  imports: [SdButton, RoleGroupsComponent],
   template: `<app-role-groups [(selected)]="groups" />
     <label
       ><input type="checkbox" [checked]="stale()" (change)="stale.set(!stale()); result.set('')" />UI đã cũ · backend thu hồi quyền
@@ -64,14 +65,17 @@ export class PermissionModelDemoComponent {
         <p>Menu Khách hàng bị ẩn.</p>
       }
       @if (canCreate()) {
-        <button type="button" class="primary" (click)="callApi()">Tạo khách hàng</button>
+        <sd-button title="Tạo khách hàng" type="fill" color="primary" size="md" (click)="callApi()" />
       } @else {
         <p>Nút tạo bị ẩn do thiếu quyền C_CREATE.</p>
       }
     </div>
     <div class="controls">
-      <button type="button" (click)="openRoute()">Thử URL /customer/create</button
-      ><button type="button" (click)="callApi()">Gọi API tạo giả lập</button>
+      <sd-button title="Thử URL /customer/create" type="outline" size="md" (click)="openRoute()" /><sd-button
+        title="Gọi API tạo giả lập"
+        type="outline"
+        size="md"
+        (click)="callApi()" />
     </div>
     <p role="status" class="status">{{ result() || 'Chọn nhóm quyền rồi thử truy cập.' }}</p>`,
   styleUrl: '../../components/instruction-example/demo.scss',
@@ -97,6 +101,7 @@ export class PermissionChecksDemoComponent {
 }
 @Component({
   selector: 'app-data-scope-demo',
+  imports: [SdButton],
   template: `<div class="controls">
       <label
         >Người dùng
@@ -139,7 +144,7 @@ export class PermissionChecksDemoComponent {
     <p>Truy cập trực tiếp (vẫn phải kiểm tra policy):</p>
     <div class="controls">
       @for (record of records; track record.id) {
-        <button type="button" (click)="open(record.id)">Mở {{ record.id }}</button>
+        <sd-button title="Mở {{ record.id }}" type="outline" size="md" (click)="open(record.id)" />
       }
     </div>
     <p class="status" role="status">{{ result() || 'Chưa truy cập hồ sơ.' }}</p>`,

@@ -12,7 +12,7 @@ test('CASE-PORTAL: direct entity entry with list/detail links and no old Pattern
 for (const version of [1, 2, 3])
   test('CASE-SIDEBAR: version ' + version + ' persists and renders', async ({ page }) => {
     await page.goto('/instruction/portal-config');
-    const sidebar = page.locator('app-demo-property').filter({ has: page.getByText('Phiên bản sidebar', { exact: true }) });
+    const sidebar = page.locator('app-portal-config sd-select').filter({ hasText: 'Phiên bản sidebar' });
     await expect(sidebar).toHaveCount(1);
     const option =
       version === 1 ? 'Version 1 — Nhóm biểu tượng' : version === 2 ? 'Version 2 — Điều hướng hai tầng' : 'Version 3 — Menu thu gọn';
@@ -57,4 +57,35 @@ test('CASE-TAB-METADATA: tab router shows a meaningful title and icon', async ({
   await page.getByRole('link', { name: 'Select', exact: true }).click();
   const inputTab = page.locator('sd-tab-router-item').filter({ hasText: 'SdInput Component' });
   await expect(inputTab.locator('sd-icon').filter({ hasText: 'edit_note' })).toBeVisible();
+});
+
+test('Query Bar actions update the read-only Core JSON editor', async ({ page }) => {
+  await page.goto('/component/query-bar/basic');
+  const editor = page.locator('app-query-bar-basic sd-code-editor').first();
+  await page.getByRole('button', { name: 'Thêm 3 bộ lọc mẫu' }).click();
+  await expect(editor).toContainText('Nguyễn');
+  await expect(editor).toContainText('TECH');
+  await expect(editor.locator('textarea')).toHaveCount(0);
+  await page.locator('app-query-bar-basic .action-row').getByRole('button', { name: 'Xóa bộ lọc' }).click();
+  await expect(editor.locator('code')).toHaveText('[]');
+});
+
+test('Modal header action copies the demo URL', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.goto('/component/modal/slots');
+  await page.getByRole('button', { name: 'Mở modal có header tuỳ biến' }).click();
+  await page.getByRole('button', { name: 'Sao chép liên kết trang' }).click();
+  await expect(page.getByText('Đã sao chép liên kết trang.', { exact: true })).toBeVisible();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(page.url());
+});
+
+test('Query Bar modes keeps editors inside the mobile page', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/component/query-bar/modes');
+  const editors = page.locator('app-query-bar-modes sd-code-editor');
+  await expect(editors).toHaveCount(2);
+  for (const editor of await editors.all()) {
+    await expect(editor).toBeVisible();
+    expect(await editor.evaluate(el => el.getBoundingClientRect().right)).toBeLessThanOrEqual(390);
+  }
 });

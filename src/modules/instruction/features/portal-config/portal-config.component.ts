@@ -1,8 +1,9 @@
-import { DemoPropertyComponent } from '../../../../app/components/demo-property/demo-property.component';
-import { CommonModule } from '@angular/common';
-import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { FormsModule } from '@angular/forms';
-import { SdSection } from '@sdcorejs/angular/components/section';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { SdButton } from '@sdcorejs/angular/components/button';
+import { SdBadge } from '@sdcorejs/angular/components/badge';
+import { SdCodeEditor } from '@sdcorejs/angular/components/code-editor';
+import { SdIcon } from '@sdcorejs/angular/modules/icon';
+import { SdConfirmService } from '@sdcorejs/angular/services/confirm';
 import { SdSelect } from '@sdcorejs/angular/forms/select';
 import { SdSwitch } from '@sdcorejs/angular/forms/switch';
 import type { Language } from '@sdcorejs/utils/models';
@@ -19,18 +20,15 @@ import {
 @Component({
   selector: 'app-portal-config',
   standalone: true,
-  imports: [DemoPropertyComponent, CommonModule, FormsModule, SdSection, SdSelect, SdSwitch],
+  imports: [SdBadge, SdButton, SdCodeEditor, SdIcon, SdSelect, SdSwitch],
   templateUrl: './portal-config.component.html',
   styleUrls: ['./portal-config.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PortalConfigComponent {
-  pageDescription = signal<string>(
-    'Cấu hình toàn cục của Portal. Giá trị lưu vào localStorage và áp dụng sau khi bấm "Lưu & Tải lại". Mục đích: kiểm thử nhanh các tổ hợp config khác nhau mà không cần đổi source.'
-  );
-
-  // why: signal lưu giá trị form. Khởi tạo từ localStorage để user thấy đúng giá trị hiện hành.
-  private initial = loadPortalConfig();
+  private readonly confirm = inject(SdConfirmService);
+  readonly storageError = signal('');
+  private readonly initial = loadPortalConfig();
 
   numberFormat = signal<PortalNumberFormat>(this.initial.numberFormat);
   language = signal<Language>(this.initial.language);
@@ -43,8 +41,8 @@ export class PortalConfigComponent {
     { id: 3, name: 'Version 3 — Menu thu gọn' },
   ];
   numberFormatOptions = [
-    { id: '1.234.567,89', name: '1.234.567,89 — VN/EU (dấu chấm phân nhóm, dấu phẩy phần thập phân)' },
-    { id: '1,234,567.89', name: '1,234,567.89 — US (dấu phẩy phân nhóm, dấu chấm phần thập phân)' },
+    { id: '1.234.567,89', name: '1.234.567,89 · Việt Nam' },
+    { id: '1,234,567.89', name: '1,234,567.89 · Hoa Kỳ' },
   ];
 
   languageOptions = [
@@ -55,12 +53,15 @@ export class PortalConfigComponent {
     { id: 'zh', name: '中文' },
   ];
 
-  numberPreview = computed(() => {
-    const sample = 1234567.89;
-    return this.numberFormat() === '1.234.567,89'
-      ? new Intl.NumberFormat('de-DE').format(sample)
-      : new Intl.NumberFormat('en-US').format(sample);
-  });
+  readonly sidebarHints = {
+    1: 'Biểu tượng nhóm nằm cạnh danh sách trang. Chọn nhóm để đổi danh sách.',
+    2: 'Thanh biểu tượng có nhãn. Nhấn vào một nhóm để mở menu cấp hai.',
+    3: 'Các nhóm đặt trong một cây menu. Có thể thu gọn và mở lại trang gần đây.',
+  };
+  readonly languageName = computed(() => this.languageOptions.find(item => item.id === this.language())?.name);
+  readonly numberPreview = computed(() =>
+    new Intl.NumberFormat(this.numberFormat() === '1.234.567,89' ? 'vi-VN' : 'en-US').format(1234567.89)
+  );
 
   hasChanges = computed(
     () =>
@@ -77,13 +78,35 @@ export class PortalConfigComponent {
       useTabRouter: this.useTabRouter(),
       sidebarVersion: this.sidebarVersion(),
     };
-    savePortalConfig(config);
-    window.location.reload();
+    this.apply(() => savePortalConfig(config));
   }
 
-  onReset(): void {
-    if (!window.confirm('Khôi phục cấu hình về mặc định và tải lại trang?')) return;
-    resetPortalConfig();
+  async onReset(): Promise<void> {
+    try {
+      await this.confirm.confirm(
+        'Portal sẽ dùng lại sidebar V1, tiếng Việt, định dạng số Việt Nam và tắt chế độ nhiều tab trên trình duyệt này.',
+        {
+          title: 'Khôi phục cấu hình mặc định?',
+          icon: 'settings_backup_restore',
+          yesTitle: 'Khôi phục và tải lại',
+          noTitle: 'Hủy',
+          enableBackdropClose: true,
+        }
+      );
+    } catch (reason) {
+      if (reason !== 'CANCEL') throw reason;
+      return;
+    }
+    this.apply(resetPortalConfig);
+  }
+
+  private apply(write: () => void): void {
+    try {
+      write();
+    } catch {
+      this.storageError.set('Không thể lưu cấu hình. Hãy cho phép trình duyệt lưu dữ liệu trang rồi thử lại.');
+      return;
+    }
     window.location.reload();
   }
 

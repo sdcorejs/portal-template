@@ -1,8 +1,9 @@
+import { SdButton } from '@sdcorejs/angular/components/button';
 import { ChangeDetectionStrategy, Component, computed, ElementRef, input, model, output, signal, viewChild } from '@angular/core';
 import { DecimalPipe } from '@angular/common';
 @Component({
   selector: 'app-instruction-order-line',
-  imports: [DecimalPipe],
+  imports: [SdButton, DecimalPipe],
   template: `
     <div class="card">
       <h3>Child · Dòng hàng</h3>
@@ -13,8 +14,11 @@ import { DecimalPipe } from '@angular/common';
       <p>Đơn giá nhận qua input: {{ unitPrice() | number }} ₫</p>
       <strong class="value" data-testid="order-total">{{ total() | number }} ₫</strong>
       <div class="controls">
-        <button type="button" class="primary" (click)="added.emit(total())">Thêm hàng</button
-        ><button type="button" (click)="focusQuantity()">Focus số lượng</button>
+        <sd-button title="Thêm hàng" prefixIcon="add" type="fill" color="primary" size="md" (click)="added.emit(total())" /><sd-button
+          title="Focus số lượng"
+          type="outline"
+          size="md"
+          (click)="focusQuantity()" />
       </div>
     </div>
   `,
@@ -50,7 +54,7 @@ export class InstructionOrderLineComponent {
           </select></label
         >
         <p>
-          Quantity từ model: <strong>{{ quantity() }}</strong>
+          Số lượng từ model: <strong>{{ quantity() }}</strong>
         </p>
         <p role="status">
           @if (lastAdded() !== null) {

@@ -124,25 +124,6 @@
   }
 }
 
-.icon-btn {
-  width: 32px;
-  height: 32px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background: transparent;
-  border: 1px solid transparent;
-  border-radius: 6px;
-  cursor: pointer;
-  font-size: 16px;
-  color: #475569;
-
-  &:hover {
-    background: #f1f5f9;
-    border-color: #e2e8f0;
-  }
-}
-
 .mb-16 {
   margin-bottom: 16px;
   display: block;

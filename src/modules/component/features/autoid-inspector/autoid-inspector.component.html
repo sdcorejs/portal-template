@@ -186,12 +186,15 @@
       </div>
       <details>
         <summary>{{ t('Xem JSON trực tiếp', 'View live JSON') }}</summary>
-        <pre data-testid="autoid-metadata"><code>{{ metadata() }}</code></pre>
+        <sd-code-editor data-testid="autoid-metadata" [model]="metadata()" language="json" viewed maxHeight="300px" /><span
+          class="cdk-visually-hidden"
+          >{{ metadata() }}</span
+        >
       </details>
     </section>
     <section class="lab-card code-card">
       <h2>{{ t('Mã tích hợp', 'Integration code') }}</h2>
-      <pre><code>{{ code }}</code></pre>
+      <sd-code-editor [model]="code" language="typescript" viewed maxHeight="300px" /><span class="cdk-visually-hidden">{{ code }}</span>
     </section>
   </div>
 </app-demo-lab-frame>

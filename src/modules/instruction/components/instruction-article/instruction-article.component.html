@@ -5,6 +5,27 @@
         <div class="article-meta">
           <span>{{ meta().group }} · {{ meta().order }} / 17</span><span>Angular 22 · Core 22.3.14</span>
         </div>
+        @if (!isConfig()) {
+          <sd-button class="quick-demo" prefixIcon="play_circle" type="fill" color="primary" title="Thử ngay" (click)="jump('example')" />
+        }
+        <ng-template #example>
+          <section id="example" tabindex="-1">
+            <sd-section [title]="isConfig() ? 'Cấu hình giao diện' : 'Thử ngay'" [icon]="isConfig() ? 'settings' : 'play_circle'"
+              ><div class="section-body">
+                @for (key of [meta().id]; track key) {
+                  <app-instruction-example
+                    [demo]="content.demo"
+                    [language]="exampleLanguage()"
+                    [isConfig]="isConfig()"
+                    [code]="content.exampleCode"
+                    [exercise]="content.exercise"
+                    [expected]="content.expected" />
+                }</div
+            ></sd-section></section
+        ></ng-template>
+        @if (isConfig()) {
+          <ng-container *ngTemplateOutlet="example" />
+        }
         <figure class="hero">
           <button
             #imageTrigger
@@ -17,21 +38,21 @@
           </button>
           <figcaption>{{ content.caption }}</figcaption>
         </figure>
-        @if (content.screenshot; as screenshot) {
+        @if (!isConfig() && content.screenshot; as screenshot) {
           <details class="ui-evidence">
             <summary>Ảnh giao diện thật · Core 22.2.8</summary>
             <figure>
               <a [href]="screenshot.src" target="_blank" rel="noopener" aria-label="Mở ảnh giao diện đầy đủ">
                 <img [src]="screenshot.src" [alt]="screenshot.alt" loading="lazy" />
               </a>
-              <figcaption>{{ screenshot.alt }} Chụp từ demo ngày 12/09/2026; phần Thử ngay bên dưới luôn là ví dụ trực tiếp.</figcaption>
+              <figcaption>{{ screenshot.alt }} Ảnh lưu từ ngày 12/09/2026. Giao diện hiện tại có thể khác.</figcaption>
             </figure>
           </details>
         }
         <details class="mobile-toc">
           <summary>Trong trang này</summary>
-          @for (section of sections; track section.id) {
-            <button type="button" (click)="jump(section.id)">{{ section.title }}</button>
+          @for (section of sections(); track section.id) {
+            <sd-button type="text" color="secondary" [title]="section.title" (click)="jump(section.id)" />
           }
         </details>
         <section id="goals" tabindex="-1">
@@ -53,24 +74,20 @@
               ><div class="section-body">
                 <p>{{ step.text }}</p>
                 <div class="file-label">{{ step.file }}</div>
-                <pre tabindex="0" [attr.aria-label]="'Code: ' + step.title"><code>{{ step.code }}</code></pre>
+                @if (stepLanguage(step.file, step.code); as language) {
+                  <sd-code-editor [model]="step.code" [language]="language" viewed maxHeight="300px" />
+                  <span class="cdk-visually-hidden">{{ step.code }}</span>
+                } @else {
+                  <pre tabindex="0" [attr.aria-label]="step.file"><code>{{ step.code }}</code></pre>
+                }
                 <p class="result"><strong>Kết quả:</strong> {{ step.result }}</p>
               </div></sd-section
             >
           }
         </section>
-        <section id="example" tabindex="-1">
-          <sd-section title="Thử ngay" icon="play_circle"
-            ><div class="section-body">
-              @for (key of [meta().id]; track key) {
-                <app-instruction-example
-                  [demo]="content.demo"
-                  [code]="content.exampleCode"
-                  [exercise]="content.exercise"
-                  [expected]="content.expected" />
-              }</div
-          ></sd-section>
-        </section>
+        @if (!isConfig()) {
+          <ng-container *ngTemplateOutlet="example" />
+        }
         <section id="review" tabindex="-1">
           <sd-section title="Lỗi thường gặp & checklist" icon="fact_check"
             ><div class="section-body review-grid">
@@ -124,17 +141,16 @@
       </article>
       <aside aria-label="Mục lục bài viết">
         <strong>TRONG TRANG NÀY</strong>
-        @for (section of sections; track section.id) {
-          <button type="button" (click)="jump(section.id)">{{ section.title }}</button>
+        @for (section of sections(); track section.id) {
+          <sd-button type="text" color="secondary" [title]="section.title" (click)="jump(section.id)" />
         }
-        <p>Đọc → Thử → Đối chiếu code → Review</p>
       </aside>
     </main>
   </sd-page>
   <dialog #zoom (close)="restoreFocus()" aria-label="Sơ đồ phóng to">
     <div class="dialog-toolbar">
       <strong>{{ meta().title }}</strong
-      ><button type="button" (click)="closeImage()">Đóng sơ đồ</button>
+      ><sd-button type="outline" prefixIcon="close" title="Đóng sơ đồ" (click)="closeImage()" />
     </div>
     <div class="zoom-scroll"><img [src]="imagePath()" [alt]="content.caption" /></div>
     <p>{{ content.caption }}</p>

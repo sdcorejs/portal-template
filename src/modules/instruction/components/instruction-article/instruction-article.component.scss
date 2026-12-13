@@ -24,6 +24,10 @@ article {
   font-size: 12px;
   margin-bottom: 12px;
 }
+.quick-demo {
+  display: inline-block;
+  margin-bottom: 14px;
+}
 .hero {
   margin: 0 0 20px;
 }
@@ -182,21 +186,14 @@ aside strong {
   font-size: 11px;
   color: #617186;
 }
-aside p {
-  font-size: 12px;
-  color: #617186;
-  margin-top: 20px;
-}
-aside button,
-.mobile-toc button {
+aside sd-button,
+.mobile-toc sd-button {
   display: block;
-  border: 0;
-  text-align: left;
-  background: transparent;
-  color: #415974;
-  padding: 10px 0;
-  line-height: 1.5;
-  cursor: pointer;
+  margin-top: 6px;
+}
+sd-code-editor {
+  display: block;
+  margin: 8px 0 12px;
 }
 button:focus-visible,
 a:focus-visible {
@@ -221,13 +218,6 @@ dialog::backdrop {
   justify-content: space-between;
   align-items: center;
   gap: 12px;
-}
-.dialog-toolbar button {
-  padding: 8px 12px;
-  background: #005cca;
-  color: white;
-  border: 0;
-  border-radius: 6px;
 }
 .zoom-scroll {
   overflow: auto;

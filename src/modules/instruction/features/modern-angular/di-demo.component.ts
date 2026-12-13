@@ -1,3 +1,4 @@
+import { SdButton } from '@sdcorejs/angular/components/button';
 import { ChangeDetectionStrategy, Component, Injectable, inject, input, signal } from '@angular/core';
 @Injectable()
 export class InstructionCounter {
@@ -6,13 +7,14 @@ export class InstructionCounter {
 }
 @Component({
   selector: 'app-di-consumer',
+  imports: [SdButton],
   template: `<div class="card">
     <h3>{{ label() }}</h3>
     <p>
       Instance <code>{{ counter.id }}</code>
     </p>
     <strong class="value">{{ counter.count() }}</strong
-    ><button type="button" (click)="counter.count.update(increment)">Tăng {{ label() }}</button>
+    ><sd-button title="Tăng {{ label() }}" type="fill" color="primary" size="md" (click)="counter.count.update(increment)" />
   </div>`,
   styleUrl: '../../components/instruction-example/demo.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -41,8 +43,8 @@ export class DiLocalComponent {}
 export class DiScopeComponent {}
 @Component({
   selector: 'app-di-demo',
-  imports: [DiScopeComponent],
-  template: `<div class="controls"><button type="button" (click)="generation.update(next)">Dựng lại scope</button></div>
+  imports: [SdButton, DiScopeComponent],
+  template: `<div class="controls"><sd-button title="Dựng lại scope" type="outline" size="md" (click)="generation.update(next)" /></div>
     @for (key of generation(); track key) {
       <app-di-scope />
     }`,

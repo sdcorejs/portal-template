@@ -19,7 +19,7 @@ export default {
       result: 'Theme thống nhất ở component, form và Pages.',
     },
   ],
-  exercise: 'Đổi màu primary, quan sát tỷ lệ tương phản và preview. Reset quay về #2A66F4; mở tool để xuất palette.',
+  exercise: 'Đổi màu primary, quan sát tỷ lệ tương phản và preview. Đặt lại ví dụ để quay về #2A66F4. Mở công cụ để xuất bảng màu.',
   expected: 'Màu sáng báo không đạt 4.5:1 cho chữ thường trên nền trắng/primary; màu đủ tối được đánh dấu đạt.',
   exampleCode:
     "@use '@sdcorejs/angular/assets/scss/themes/default' as sd;\nhtml { @include sd.theme((primary: #2a66f4, primary-contrast: #fff)); }\n\n// Contrast = (Lighter + 0.05) / (Darker + 0.05)\n// Chữ thường: kiểm tra ít nhất 4.5:1.",

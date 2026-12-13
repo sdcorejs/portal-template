@@ -124,7 +124,9 @@
         @if (storageLayout(); as state) {
           <details class="layout-state">
             <summary>Layout state hiện tại (emit qua <code>(layoutChange)</code>)</summary>
-            <pre>{{ state | json }}</pre>
+            <sd-code-editor [model]="state | json" language="json" viewed maxHeight="300px" /><span class="cdk-visually-hidden">{{
+              state | json
+            }}</span>
           </details>
         }
         <sd-code-editor [model]="storageCode" language="html" maxHeight="200px" [viewed]="true"></sd-code-editor></div

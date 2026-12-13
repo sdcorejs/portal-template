@@ -16,13 +16,14 @@
   }
 }
 
-.json {
-  background: #0f172a;
-  color: #e2e8f0;
-  padding: 12px;
-  border-radius: 6px;
-  font-size: 12px;
-  max-height: 240px;
-  overflow: auto;
-  margin: 0;
+.col-md-4,
+.col-md-8 {
+  min-width: 0;
+  max-width: 100%;
+}
+@media (max-width: 767.98px) {
+  .col-md-4,
+  .col-md-8 {
+    flex: 0 0 100%;
+  }
 }

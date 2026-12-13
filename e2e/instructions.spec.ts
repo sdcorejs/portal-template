@@ -162,7 +162,9 @@ test('direct route and backend simulation deny missing and stale grants', async 
   await demo(page).getByRole('button', { name: 'Thử URL /customer/create' }).click();
   await expect(demo(page).getByRole('status')).toContainText('bị từ chối');
   await demo(page).getByLabel('Tạo khách hàng', { exact: true }).check();
-  await demo(page).getByRole('button', { name: 'Thử URL /customer/create' }).click();
+  await expect(demo(page).getByRole('button', { name: 'Tạo khách hàng', exact: true })).toBeVisible();
+  // SdButton bỏ qua lần kích hoạt thứ hai trong 300 ms trên cùng nút.
+  await demo(page).getByRole('button', { name: 'Thử URL /customer/create' }).click({ delay: 350 });
   await expect(demo(page).getByRole('status')).toContainText('được phép');
   await demo(page).getByLabel('UI đã cũ', { exact: false }).check();
   await demo(page).getByRole('button', { name: 'Gọi API tạo giả lập' }).click();
